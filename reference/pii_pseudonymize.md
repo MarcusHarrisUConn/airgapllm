@@ -76,8 +76,8 @@ key <- pii_vault_key()
 docs <- c("Dr. Jane Doe called (555) 234-5678.", "Follow-up with Dr. Jane Doe.")
 res <- pii_pseudonymize(docs, key = key)
 res$text
-#> [1] "<<PERSON_NAME_8c82b63ba2>> called <<PHONE_e2c6334ab2>>."
-#> [2] "Follow-up with <<PERSON_NAME_8c82b63ba2>>."             
+#> [1] "<<PERSON_NAME_1a50556dc1>> called <<PHONE_c15f4911ef>>."
+#> [2] "Follow-up with <<PERSON_NAME_1a50556dc1>>."             
 pii_reidentify(res$text, res$vault)
 #> [1] "Dr. Jane Doe called (555) 234-5678." "Follow-up with Dr. Jane Doe."       
 ```

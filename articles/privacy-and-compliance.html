@@ -16,7 +16,8 @@
 <link href="../deps/Source_Serif_4-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Privacy Engineering, Reversible Pseudonymization, Crash Recovery, and Audit Verification">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
+<meta property="og:title" content="Privacy Engineering, Reversible Pseudonymization, Crash Recovery, and Audit Verification">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -179,15 +180,15 @@ file:</p>
 <span></span>
 <span><span class="co"># Pseudonymized text preserves coreference for Dr. Elena Vance across rows 1 &amp; 2</span></span>
 <span><span class="va">pse</span><span class="op">$</span><span class="va">text</span></span>
-<span><span class="co">#&gt; [1] "At &lt;&lt;CLINIC_fc76a8ee74&gt;&gt; (&lt;&lt;COHORT_ID_c52382a04b&gt;&gt;), &lt;&lt;PERSON_NAME_ad64c6f92b&gt;&gt; administered the Beck Depression Inventory."</span></span>
-<span><span class="co">#&gt; [2] "Follow-up with &lt;&lt;PERSON_NAME_ad64c6f92b&gt;&gt; at &lt;&lt;EMAIL_5f46368973&gt;&gt;; SSN &lt;&lt;SSN_02c3ce34cb&gt;&gt; confirmed."                       </span></span>
+<span><span class="co">#&gt; [1] "At &lt;&lt;CLINIC_76ab49c10c&gt;&gt; (&lt;&lt;COHORT_ID_54ba5e76da&gt;&gt;), &lt;&lt;PERSON_NAME_c7e2570133&gt;&gt; administered the Beck Depression Inventory."</span></span>
+<span><span class="co">#&gt; [2] "Follow-up with &lt;&lt;PERSON_NAME_c7e2570133&gt;&gt; at &lt;&lt;EMAIL_9e0ce2a96f&gt;&gt;; SSN &lt;&lt;SSN_2e6ee1a9bf&gt;&gt; confirmed."                       </span></span>
 <span><span class="co">#&gt; [3] "Participant drank Dr. Pepper before session; Major Depressive Disorder symptoms stable."</span></span>
 <span></span>
 <span><span class="co"># Printing the vault NEVER exposes raw sensitive mappings</span></span>
 <span><span class="va">pse</span><span class="op">$</span><span class="va">vault</span></span>
 <span><span class="co">#&gt; &lt;airgap_pii_vault&gt; (sensitive mappings hidden)</span></span>
-<span><span class="co">#&gt;   Vault ID:        vault_20261128T200943Z_a79eab73</span></span>
-<span><span class="co">#&gt;   Key fingerprint: 85b38cef665f8181</span></span>
+<span><span class="co">#&gt;   Vault ID:        vault_20261128T203822Z_d5bad03c</span></span>
+<span><span class="co">#&gt;   Key fingerprint: dc4f9c0657fd53ac</span></span>
 <span><span class="co">#&gt;   Stored tokens:   5</span></span>
 <span><span class="co">#&gt;   By entity type:  clinic=1, cohort_id=1, email=1, person_name=1, ssn=1</span></span></code></pre></div>
 <p>When authorized analysts need to restore original labels locally
@@ -272,10 +273,10 @@ resume seamlessly:</p>
 <span><span class="co">#&gt; [1] 0</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $elapsed_sec</span></span>
-<span><span class="co">#&gt; [1] 0.008</span></span>
+<span><span class="co">#&gt; [1] 0.009</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $rows_per_sec</span></span>
-<span><span class="co">#&gt; [1] 625</span></span>
+<span><span class="co">#&gt; [1] 555.56</span></span>
 <span><span class="va">resumed</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 8 × 8</span></span></span>
 <span><span class="co">#&gt;   doc_id  affect   stress social_support .status .attempts .error .elapsed_ms</span></span>
@@ -284,9 +285,9 @@ resume seamlessly:</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> EMA_002 negative      3 TRUE           ok              1 <span style="color: #BB0000;">NA</span>               1</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> EMA_003 negative      2 TRUE           ok              1 <span style="color: #BB0000;">NA</span>               1</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> EMA_004 negative      3 FALSE          ok              1 <span style="color: #BB0000;">NA</span>               1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> EMA_005 positive      3 TRUE           ok              1 <span style="color: #BB0000;">NA</span>               0</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> EMA_006 positive      4 FALSE          ok              1 <span style="color: #BB0000;">NA</span>               1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> EMA_007 negative      3 TRUE           ok              1 <span style="color: #BB0000;">NA</span>               0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> EMA_005 positive      3 TRUE           ok              1 <span style="color: #BB0000;">NA</span>               1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> EMA_006 positive      4 FALSE          ok              1 <span style="color: #BB0000;">NA</span>               0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> EMA_007 negative      3 TRUE           ok              1 <span style="color: #BB0000;">NA</span>               1</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">8</span> EMA_008 positive      3 FALSE          ok              1 <span style="color: #BB0000;">NA</span>               1</span></span></code></pre></div>
 </div>
 <div class="section level2">
@@ -302,30 +303,30 @@ invalidates the cryptographic chain and is caught immediately by
 <span></span>
 <span><span class="fu"><a href="../reference/audit_log_append.html">audit_log_append</a></span><span class="op">(</span><span class="va">audit_file</span>, <span class="va">resumed</span>, metadata <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>site <span class="op">=</span> <span class="st">"Site-A"</span>, wave <span class="op">=</span> <span class="st">"Wave-1"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; &lt;airgap_audit_entry&gt; #1 [extraction_run]</span></span>
-<span><span class="co">#&gt;   Run ID:       run_20261128T200944Z_406faf88</span></span>
-<span><span class="co">#&gt;   Timestamp:    2026-11-28T20:09:44Z</span></span>
+<span><span class="co">#&gt;   Run ID:       run_20261128T203822Z_e5932eb1</span></span>
+<span><span class="co">#&gt;   Timestamp:    2026-11-28T20:38:22Z</span></span>
 <span><span class="co">#&gt;   Isolation:    PASS</span></span>
 <span><span class="co">#&gt;   PII policy:   redact</span></span>
 <span><span class="co">#&gt;   Prev hash:    GENESIS</span></span>
-<span><span class="co">#&gt;   Entry hash:   sha256:d3f47bde3144e398590cabaec2af54d3c02bf8a6ca40b0dc97c2bf633f895a49</span></span>
+<span><span class="co">#&gt;   Entry hash:   sha256:014289cc9c92fc07e57dd5df45bcfb5d720c5d685bb1471de8b0471e214ca2d4</span></span>
 <span><span class="fu"><a href="../reference/audit_log_append.html">audit_log_append</a></span><span class="op">(</span></span>
 <span>  <span class="va">audit_file</span>,</span>
 <span>  <span class="fu"><a href="../reference/preflight_isolation_check.html">preflight_isolation_check</a></span><span class="op">(</span>endpoint <span class="op">=</span> <span class="st">"http://127.0.0.1:11434"</span><span class="op">)</span>,</span>
 <span>  metadata <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>site <span class="op">=</span> <span class="st">"Site-A"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; &lt;airgap_audit_entry&gt; #2 [preflight_check]</span></span>
-<span><span class="co">#&gt;   Run ID:       preflight_20261128T200944Z_d2967d9d</span></span>
-<span><span class="co">#&gt;   Timestamp:    2026-11-28T20:09:44Z</span></span>
+<span><span class="co">#&gt;   Run ID:       preflight_20261128T203823Z_d159905b</span></span>
+<span><span class="co">#&gt;   Timestamp:    2026-11-28T20:38:23Z</span></span>
 <span><span class="co">#&gt;   Isolation:    PASS</span></span>
 <span><span class="co">#&gt;   PII policy:   NA</span></span>
-<span><span class="co">#&gt;   Prev hash:    sha256:d3f47bde3144e3985</span></span>
-<span><span class="co">#&gt;   Entry hash:   sha256:806086e7be8cb68aa66b49e1b09a0163c4afbb9da830200e8d052f29b766a0cc</span></span>
+<span><span class="co">#&gt;   Prev hash:    sha256:014289cc9c92fc07e</span></span>
+<span><span class="co">#&gt;   Entry hash:   sha256:254ed6438bf0e3df217e66fc7d8f3104055d4270af3f6a031d23ea4aaa540aab</span></span>
 <span></span>
 <span><span class="co"># Clean ledger verifies as VALID</span></span>
 <span><span class="fu"><a href="../reference/audit_log_verify.html">audit_log_verify</a></span><span class="op">(</span><span class="va">audit_file</span><span class="op">)</span></span>
 <span><span class="co">#&gt; &lt;airgap_audit_verification&gt; [VALID]</span></span>
 <span><span class="co">#&gt;   Entries verified: 2</span></span>
-<span><span class="co">#&gt;   Chain head hash:  sha256:806086e7be8cb68aa66b49e1b09a0163c4afbb9da830200e8d052f29b766a0cc</span></span>
+<span><span class="co">#&gt;   Chain head hash:  sha256:254ed6438bf0e3df217e66fc7d8f3104055d4270af3f6a031d23ea4aaa540aab</span></span>
 <span></span>
 <span><span class="co"># Simulate post-hoc tampering on line 1</span></span>
 <span><span class="va">tampered_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".tampered.jsonl"</span><span class="op">)</span></span>
@@ -336,9 +337,9 @@ invalidates the cryptographic chain and is caught immediately by
 <span><span class="fu"><a href="../reference/audit_log_verify.html">audit_log_verify</a></span><span class="op">(</span><span class="va">tampered_file</span><span class="op">)</span></span>
 <span><span class="co">#&gt; &lt;airgap_audit_verification&gt; [TAMPERED / INVALID]</span></span>
 <span><span class="co">#&gt;   Entries verified: 2</span></span>
-<span><span class="co">#&gt;   Chain head hash:  sha256:806086e7be8cb68aa66b49e1b09a0163c4afbb9da830200e8d052f29b766a0cc</span></span>
+<span><span class="co">#&gt;   Chain head hash:  sha256:254ed6438bf0e3df217e66fc7d8f3104055d4270af3f6a031d23ea4aaa540aab</span></span>
 <span><span class="co">#&gt;   First invalid:    line 1</span></span>
-<span><span class="co">#&gt;   [!] Line 1: Hash mismatch (tampered entry): stored sha256:d3f47bde3144e398590cabaec2af54d3c02bf8a6ca40b0dc97c2bf633f895a49 != computed sha256:bc64e154fd0e1f65c5338d4062fb2bac0a960cf481745c36c44dd582f046a86e.</span></span></code></pre></div>
+<span><span class="co">#&gt;   [!] Line 1: Hash mismatch (tampered entry): stored sha256:014289cc9c92fc07e57dd5df45bcfb5d720c5d685bb1471de8b0471e214ca2d4 != computed sha256:9e400935756698ebed7127c4eb85c76c2e81869cd633561562e5f9a1d1c85378.</span></span></code></pre></div>
 <p>Attempting to write raw text keys or PII into an audit log is
 rejected before touching disk:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">

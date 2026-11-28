@@ -97,15 +97,15 @@ pse <- pii_pseudonymize(
 
 # Pseudonymized text preserves coreference for Dr. Elena Vance across rows 1 & 2
 pse$text
-#> [1] "At <<CLINIC_fc76a8ee74>> (<<COHORT_ID_c52382a04b>>), <<PERSON_NAME_ad64c6f92b>> administered the Beck Depression Inventory."
-#> [2] "Follow-up with <<PERSON_NAME_ad64c6f92b>> at <<EMAIL_5f46368973>>; SSN <<SSN_02c3ce34cb>> confirmed."                       
+#> [1] "At <<CLINIC_76ab49c10c>> (<<COHORT_ID_54ba5e76da>>), <<PERSON_NAME_c7e2570133>> administered the Beck Depression Inventory."
+#> [2] "Follow-up with <<PERSON_NAME_c7e2570133>> at <<EMAIL_9e0ce2a96f>>; SSN <<SSN_2e6ee1a9bf>> confirmed."                       
 #> [3] "Participant drank Dr. Pepper before session; Major Depressive Disorder symptoms stable."
 
 # Printing the vault NEVER exposes raw sensitive mappings
 pse$vault
 #> <airgap_pii_vault> (sensitive mappings hidden)
-#>   Vault ID:        vault_20261128T200943Z_a79eab73
-#>   Key fingerprint: 85b38cef665f8181
+#>   Vault ID:        vault_20261128T203822Z_d5bad03c
+#>   Key fingerprint: dc4f9c0657fd53ac
 #>   Stored tokens:   5
 #>   By entity type:  clinic=1, cohort_id=1, email=1, person_name=1, ssn=1
 ```
@@ -200,10 +200,10 @@ extraction_throughput(resumed)
 #> [1] 0
 #> 
 #> $elapsed_sec
-#> [1] 0.008
+#> [1] 0.009
 #> 
 #> $rows_per_sec
-#> [1] 625
+#> [1] 555.56
 resumed
 #> # A tibble: 8 × 8
 #>   doc_id  affect   stress social_support .status .attempts .error .elapsed_ms
@@ -212,9 +212,9 @@ resumed
 #> 2 EMA_002 negative      3 TRUE           ok              1 NA               1
 #> 3 EMA_003 negative      2 TRUE           ok              1 NA               1
 #> 4 EMA_004 negative      3 FALSE          ok              1 NA               1
-#> 5 EMA_005 positive      3 TRUE           ok              1 NA               0
-#> 6 EMA_006 positive      4 FALSE          ok              1 NA               1
-#> 7 EMA_007 negative      3 TRUE           ok              1 NA               0
+#> 5 EMA_005 positive      3 TRUE           ok              1 NA               1
+#> 6 EMA_006 positive      4 FALSE          ok              1 NA               0
+#> 7 EMA_007 negative      3 TRUE           ok              1 NA               1
 #> 8 EMA_008 positive      3 FALSE          ok              1 NA               1
 ```
 
@@ -233,30 +233,30 @@ audit_file <- tempfile(fileext = ".audit.jsonl")
 
 audit_log_append(audit_file, resumed, metadata = list(site = "Site-A", wave = "Wave-1"))
 #> <airgap_audit_entry> #1 [extraction_run]
-#>   Run ID:       run_20261128T200944Z_406faf88
-#>   Timestamp:    2026-11-28T20:09:44Z
+#>   Run ID:       run_20261128T203822Z_e5932eb1
+#>   Timestamp:    2026-11-28T20:38:22Z
 #>   Isolation:    PASS
 #>   PII policy:   redact
 #>   Prev hash:    GENESIS
-#>   Entry hash:   sha256:d3f47bde3144e398590cabaec2af54d3c02bf8a6ca40b0dc97c2bf633f895a49
+#>   Entry hash:   sha256:014289cc9c92fc07e57dd5df45bcfb5d720c5d685bb1471de8b0471e214ca2d4
 audit_log_append(
   audit_file,
   preflight_isolation_check(endpoint = "http://127.0.0.1:11434"),
   metadata = list(site = "Site-A")
 )
 #> <airgap_audit_entry> #2 [preflight_check]
-#>   Run ID:       preflight_20261128T200944Z_d2967d9d
-#>   Timestamp:    2026-11-28T20:09:44Z
+#>   Run ID:       preflight_20261128T203823Z_d159905b
+#>   Timestamp:    2026-11-28T20:38:23Z
 #>   Isolation:    PASS
 #>   PII policy:   NA
-#>   Prev hash:    sha256:d3f47bde3144e3985
-#>   Entry hash:   sha256:806086e7be8cb68aa66b49e1b09a0163c4afbb9da830200e8d052f29b766a0cc
+#>   Prev hash:    sha256:014289cc9c92fc07e
+#>   Entry hash:   sha256:254ed6438bf0e3df217e66fc7d8f3104055d4270af3f6a031d23ea4aaa540aab
 
 # Clean ledger verifies as VALID
 audit_log_verify(audit_file)
 #> <airgap_audit_verification> [VALID]
 #>   Entries verified: 2
-#>   Chain head hash:  sha256:806086e7be8cb68aa66b49e1b09a0163c4afbb9da830200e8d052f29b766a0cc
+#>   Chain head hash:  sha256:254ed6438bf0e3df217e66fc7d8f3104055d4270af3f6a031d23ea4aaa540aab
 
 # Simulate post-hoc tampering on line 1
 tampered_file <- tempfile(fileext = ".tampered.jsonl")
@@ -267,9 +267,9 @@ writeLines(lines, tampered_file)
 audit_log_verify(tampered_file)
 #> <airgap_audit_verification> [TAMPERED / INVALID]
 #>   Entries verified: 2
-#>   Chain head hash:  sha256:806086e7be8cb68aa66b49e1b09a0163c4afbb9da830200e8d052f29b766a0cc
+#>   Chain head hash:  sha256:254ed6438bf0e3df217e66fc7d8f3104055d4270af3f6a031d23ea4aaa540aab
 #>   First invalid:    line 1
-#>   [!] Line 1: Hash mismatch (tampered entry): stored sha256:d3f47bde3144e398590cabaec2af54d3c02bf8a6ca40b0dc97c2bf633f895a49 != computed sha256:bc64e154fd0e1f65c5338d4062fb2bac0a960cf481745c36c44dd582f046a86e.
+#>   [!] Line 1: Hash mismatch (tampered entry): stored sha256:014289cc9c92fc07e57dd5df45bcfb5d720c5d685bb1471de8b0471e214ca2d4 != computed sha256:9e400935756698ebed7127c4eb85c76c2e81869cd633561562e5f9a1d1c85378.
 ```
 
 Attempting to write raw text keys or PII into an audit log is rejected

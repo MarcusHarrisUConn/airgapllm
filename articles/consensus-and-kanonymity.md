@@ -121,7 +121,7 @@ head(consensus_passes(cons_res), 8L)
 audit_log_verify(audit_file)
 #> <airgap_audit_verification> [VALID]
 #>   Entries verified: 1
-#>   Chain head hash:  sha256:7c5f4dfaa2163d8fe2e9ac9694d8119e3f29711d25945e0dd33b9811229ae8e8
+#>   Chain head hash:  sha256:acf87438993aceb877f3805e6f07dabe0dcc2b5e18e1bf0c4bf8570a367ec614
 ```
 
 ## 2. Quasi-Identifier $`k`$-Anonymity & $`l`$-Diversity Export Audits
@@ -280,7 +280,7 @@ bm
 #> <airgap_benchmark> [mock | llama3.1:8b-instruct-q4_K_M]
 #>   Sample rows:     8 (succeeded=8 [100%], failed=0)
 #>   Repair retries:  1 total (12.5% of rows retried)
-#>   Throughput:      363.64 rows/sec (elapsed=0.022s)
-#>   Latency (ms):    p50=1 | p95=3.3 | mean=1.25 (range 0-4)
-#>   Projected ETA:   27.5 sec for 10000 rows
+#>   Throughput:      333.33 rows/sec (elapsed=0.024s)
+#>   Latency (ms):    p50=1 | p95=3.3 | mean=1.38 (range 0-4)
+#>   Projected ETA:   30.0 sec for 10000 rows
 ```

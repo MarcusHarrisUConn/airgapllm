@@ -7,10 +7,12 @@ Benchmarker
 Benchmarking
 CFR
 CLI
+CMD
 CUDA
 Checkpointing
 Chunker
 Cryptographic
+Cryptographically
 DNS
 DOBs
 Deterministically
@@ -58,12 +60,14 @@ ReDoS
 Regexes
 Resumable
 SHA
+SLURM
 SSNs
 SSRF
 Sanitization
 Slurm
 Symlink
 Symlinked
+TinyTeX
 VM
 VRAM
 Verifiably
@@ -97,6 +101,7 @@ filesystems
 fullwidth
 gapped
 generalizability
+handoff
 homoglyph
 homoglyphs
 injective
@@ -111,6 +116,7 @@ nullability
 obfuscator
 obfuscators
 passthrough
+pkgdown
 plaintext
 pre
 precisions
@@ -136,6 +142,7 @@ tibbles
 tmpfs
 unbypassed
 unencrypted
+unexpanded
 uniques
 unsanitized
 untrusted

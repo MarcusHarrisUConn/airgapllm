@@ -1,3 +1,11 @@
+# airgapllm 0.6.0
+
+## Flagship Ecosystem Polish & Automated Live PDF Publishing
+
+* Wired TinyTeX (`r-lib/actions/setup-tinytex@v2`) and fail-fast PDF builds (`docs/airgapllm-manual.pdf` via `R CMD Rd2pdf` and `docs/airgapllm-guide.pdf` via `rmarkdown::render()`) directly into `.github/workflows/pkgdown.yaml` (normalized workflow name to `pkgdown`), eliminating live GitHub Pages PDF 404s.
+* Added bespoke package hex logo (`man/figures/logo.png`), live GitHub Actions (`R-CMD-check`, `pkgdown`) and `MIT` license badges, and a Quantitative Research Suite cross-reference table in `README.md`.
+* Completed final CRAN submission polish across `DESCRIPTION` (expanded `Title` without unexpanded acronyms and updated `Description` covering k-anonymity/l-diversity, consensus extraction, hardware sizing, and compliance packets), `inst/CITATION`, `inst/guides/airgapllm-guide.Rmd`, and `cran-comments.md`.
+
 # airgapllm 0.5.2
 
 * Upgraded `is_symlink_path()` in `R/security.R` with canonical parent-vs-self reparse-point comparison to reliably detect Windows NTFS file symlinks (while excluding Windows 8.3 short-name directory aliases like `RUNNER~1`), fixed case-insensitive `NO_PROXY`/`no_proxy` env var setup in Windows tests, and relaxed the shared-VM ReDoS timing ceiling from 2s to 10s.

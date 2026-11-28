@@ -1,6 +1,9 @@
-# airgapllm
+# airgapllm <a href="https://marcusharrisphd.com/airgapllm/"><img src="man/figures/logo.png" align="right" height="139" alt="airgapllm hex logo" /></a>
 
 <!-- badges: start -->
+[![R-CMD-check](https://github.com/MarcusHarrisUConn/airgapllm/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/MarcusHarrisUConn/airgapllm/actions/workflows/R-CMD-check.yaml)
+[![pkgdown](https://github.com/MarcusHarrisUConn/airgapllm/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/MarcusHarrisUConn/airgapllm/actions/workflows/pkgdown.yaml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-264653.svg)](https://marcusharrisphd.com/airgapllm/LICENSE-text.html)
 <!-- badges: end -->
 
 > **Verifiably offline, containerized local LLM workflows with PII redaction, schema-enforced batch extraction, and IRB/HIPAA audit trails in R.**
@@ -110,6 +113,19 @@ export_irb_compliance_packet(
   - `vignette("irb-hipaa-compliance-walkthrough", package = "airgapllm")`
   - `vignette("hpc-gpu-deployment", package = "airgapllm")`
   - `vignette("consensus-and-kanonymity", package = "airgapllm")`
+
+## Quantitative Research Suite
+
+`airgapllm` is part of a six-package open-source R ecosystem for reproducible quantitative, psychometric, and clinical research:
+
+| Package | Focus | Website |
+| :--- | :--- | :--- |
+| `specshiny` | Interactive simulation design, power analysis, and reproducible code generation | <https://marcusharrisphd.com/specshiny/> |
+| **`airgapllm`** | **Verifiably offline local LLM workflows, PII/HIPAA controls, and IRB audit trails** | <https://marcusharrisphd.com/airgapllm/> |
+| `llmmetric` | Psychometric reliability, Generalizability Theory, and prediction-powered inference for LLM coding | <https://marcusharrisphd.com/llmmetric/> |
+| `statci` | Statistical verification, calibration diagnostics, and manuscript auditing | <https://marcusharrisphd.com/statci/> |
+| `slurmpilot` | Auto-profiling SLURM cluster orchestration and Shiny HPC offload | <https://marcusharrisphd.com/slurmpilot/> |
+| `rcapsule` | Cryptographically attested R computational capsules and container handoff | <https://marcusharrisphd.com/rcapsule/> |
 
 ## License
 

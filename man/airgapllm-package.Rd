@@ -4,7 +4,7 @@
 \name{airgapllm-package}
 \alias{airgapllm}
 \alias{airgapllm-package}
-\title{airgapllm: Verifiably Offline Containerized Local LLM Workflows}
+\title{airgapllm: Verifiably Offline Local Large Language Model Workflows}
 \description{
 A privacy-first workbench for running reproducible, network-isolated local
 open-weights large language models (\code{Ollama}, \code{llama.cpp}, \code{vLLM}) on

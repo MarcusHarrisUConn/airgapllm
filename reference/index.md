@@ -182,4 +182,4 @@ documentation.
   : Synthetic Clinical, EMA, and Educational Research Notes Dataset
 - [`airgapllm`](https://marcusharrisphd.com/airgapllm/reference/airgapllm-package.md)
   [`airgapllm-package`](https://marcusharrisphd.com/airgapllm/reference/airgapllm-package.md)
-  : airgapllm: Verifiably Offline Containerized Local LLM Workflows
+  : airgapllm: Verifiably Offline Local Large Language Model Workflows

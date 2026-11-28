@@ -46,8 +46,8 @@ pii_vault_save(pse$vault, vf, key = key)
 loaded <- pii_vault_load(vf, key = key)
 loaded
 #> <airgap_pii_vault> (sensitive mappings hidden)
-#>   Vault ID:        vault_20261124T215229Z_6da9b8a5
-#>   Key fingerprint: 496382e3a0fb980f
+#>   Vault ID:        vault_20261128T200932Z_c9d255b3
+#>   Key fingerprint: c8977a2b6c855095
 #>   Stored tokens:   1
 #>   By entity type:  email=1
 unlink(vf)

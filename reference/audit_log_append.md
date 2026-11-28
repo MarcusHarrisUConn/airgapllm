@@ -63,6 +63,6 @@ entry <- audit_log_append(tmp_log, res)
 audit_log_verify(tmp_log)
 #> <airgap_audit_verification> [VALID]
 #>   Entries verified: 1
-#>   Chain head hash:  sha256:ce6122c3d0ee149f4cca715494d4549123c9624875fc63df3d4165843c27b223
+#>   Chain head hash:  sha256:5dbf283d4852f6062eb436ff3201f39a84ddfa5ec204b6b3cb06e4908bfe376a
 unlink(tmp_log)
 ```

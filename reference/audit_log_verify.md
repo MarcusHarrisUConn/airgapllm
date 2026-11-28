@@ -36,15 +36,15 @@ tmp_log <- tempfile(fileext = ".jsonl")
 pf <- preflight_isolation_check(endpoint = "http://127.0.0.1:11434")
 audit_log_append(tmp_log, pf)
 #> <airgap_audit_entry> #1 [preflight_check]
-#>   Run ID:       preflight_20261124T215225Z_24885a9b
-#>   Timestamp:    2026-11-24T21:52:25Z
+#>   Run ID:       preflight_20261128T200929Z_78b33031
+#>   Timestamp:    2026-11-28T20:09:29Z
 #>   Isolation:    PASS
 #>   PII policy:   NA
 #>   Prev hash:    GENESIS
-#>   Entry hash:   sha256:44301acaa4d0ae9716be454fe3e427fc21d9527b4939309fbe10d40221448827
+#>   Entry hash:   sha256:842dd4e27a6b4877175a66b05b69f98067ae6815715cb9d535fe539ab6033e80
 audit_log_verify(tmp_log)
 #> <airgap_audit_verification> [VALID]
 #>   Entries verified: 1
-#>   Chain head hash:  sha256:44301acaa4d0ae9716be454fe3e427fc21d9527b4939309fbe10d40221448827
+#>   Chain head hash:  sha256:842dd4e27a6b4877175a66b05b69f98067ae6815715cb9d535fe539ab6033e80
 unlink(tmp_log)
 ```

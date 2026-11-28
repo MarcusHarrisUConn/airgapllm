@@ -220,6 +220,20 @@ export_irb_compliance_packet(
   - [`vignette("hpc-gpu-deployment", package = "airgapllm")`](https://marcusharrisphd.com/airgapllm/articles/hpc-gpu-deployment.md)
   - [`vignette("consensus-and-kanonymity", package = "airgapllm")`](https://marcusharrisphd.com/airgapllm/articles/consensus-and-kanonymity.md)
 
+## Quantitative Research Suite
+
+`airgapllm` is part of a six-package open-source R ecosystem for
+reproducible quantitative, psychometric, and clinical research:
+
+| Package | Focus | Website |
+|:---|:---|:---|
+| `specshiny` | Interactive simulation design, power analysis, and reproducible code generation | <https://marcusharrisphd.com/specshiny/> |
+| **`airgapllm`** | **Verifiably offline local LLM workflows, PII/HIPAA controls, and IRB audit trails** | <https://marcusharrisphd.com/airgapllm/> |
+| `llmmetric` | Psychometric reliability, Generalizability Theory, and prediction-powered inference for LLM coding | <https://marcusharrisphd.com/llmmetric/> |
+| `statci` | Statistical verification, calibration diagnostics, and manuscript auditing | <https://marcusharrisphd.com/statci/> |
+| `slurmpilot` | Auto-profiling SLURM cluster orchestration and Shiny HPC offload | <https://marcusharrisphd.com/slurmpilot/> |
+| `rcapsule` | Cryptographically attested R computational capsules and container handoff | <https://marcusharrisphd.com/rcapsule/> |
+
 ## License
 
 MIT © Marcus Harris
@@ -408,7 +422,7 @@ documentation.
   : Synthetic Clinical, EMA, and Educational Research Notes Dataset
 - [`airgapllm`](https://marcusharrisphd.com/airgapllm/reference/airgapllm-package.md)
   [`airgapllm-package`](https://marcusharrisphd.com/airgapllm/reference/airgapllm-package.md)
-  : airgapllm: Verifiably Offline Containerized Local LLM Workflows
+  : airgapllm: Verifiably Offline Local Large Language Model Workflows
 
 # Articles
 

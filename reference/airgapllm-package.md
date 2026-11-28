@@ -1,4 +1,4 @@
-# airgapllm: Verifiably Offline Containerized Local LLM Workflows
+# airgapllm: Verifiably Offline Local Large Language Model Workflows
 
 A privacy-first workbench for running reproducible, network-isolated
 local open-weights large language models (`Ollama`, `llama.cpp`, `vLLM`)

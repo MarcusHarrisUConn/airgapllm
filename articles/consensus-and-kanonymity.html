@@ -5,6 +5,11 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Multi-Pass Consensus Extraction, k-Anonymity Export Checks, and Local Hardware Sizing • airgapllm</title>
+<!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+<link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="icon" sizes="any" href="../favicon.ico">
+<link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Source_Sans_Pro-0.5.0/font.css" rel="stylesheet">
@@ -21,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">airgapllm</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -67,8 +72,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-
-      <h1>Multi-Pass Consensus Extraction, k-Anonymity Export Checks, and Local Hardware Sizing</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Multi-Pass Consensus Extraction, k-Anonymity Export Checks, and Local Hardware Sizing</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/MarcusHarrisUConn/airgapllm/blob/main/vignettes/consensus-and-kanonymity.Rmd" class="external-link"><code>vignettes/consensus-and-kanonymity.Rmd</code></a></small>
@@ -195,7 +199,7 @@ loading alongside other LLM evaluation packages that also export
 <span><span class="fu"><a href="../reference/audit_log_verify.html">audit_log_verify</a></span><span class="op">(</span><span class="va">audit_file</span><span class="op">)</span></span>
 <span><span class="co">#&gt; &lt;airgap_audit_verification&gt; [VALID]</span></span>
 <span><span class="co">#&gt;   Entries verified: 1</span></span>
-<span><span class="co">#&gt;   Chain head hash:  sha256:566977e5385742f8ad91d3e75c28739b39f3440bc35e5b8201559f14640d5d66</span></span></code></pre></div>
+<span><span class="co">#&gt;   Chain head hash:  sha256:7c5f4dfaa2163d8fe2e9ac9694d8119e3f29711d25945e0dd33b9811229ae8e8</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="quasi-identifier-k-anonymity-l-diversity-export-audits">2. Quasi-Identifier
@@ -357,9 +361,9 @@ for your full corpus:</p>
 <span><span class="co">#&gt; &lt;airgap_benchmark&gt; [mock | llama3.1:8b-instruct-q4_K_M]</span></span>
 <span><span class="co">#&gt;   Sample rows:     8 (succeeded=8 [100%], failed=0)</span></span>
 <span><span class="co">#&gt;   Repair retries:  1 total (12.5% of rows retried)</span></span>
-<span><span class="co">#&gt;   Throughput:      296.30 rows/sec (elapsed=0.027s)</span></span>
-<span><span class="co">#&gt;   Latency (ms):    p50=1 | p95=3.3 | mean=1.5 (range 1-4)</span></span>
-<span><span class="co">#&gt;   Projected ETA:   33.7 sec for 10000 rows</span></span></code></pre></div>
+<span><span class="co">#&gt;   Throughput:      363.64 rows/sec (elapsed=0.022s)</span></span>
+<span><span class="co">#&gt;   Latency (ms):    p50=1 | p95=3.3 | mean=1.25 (range 0-4)</span></span>
+<span><span class="co">#&gt;   Projected ETA:   27.5 sec for 10000 rows</span></span></code></pre></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

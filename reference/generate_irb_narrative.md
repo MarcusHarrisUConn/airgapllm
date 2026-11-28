@@ -85,11 +85,11 @@ cat(generate_irb_narrative(res, protocol_id = "IRB-2026-001"))
 #> 
 #> - **Protocol ID:** IRB-2026-001
 #> - **Regulatory Scope:** HIPAA / IRB
-#> - **Run ID:** `run_20261124T215227Z_69d39f4b` (2026-11-24T21:52:27Z)
+#> - **Run ID:** `run_20261128T200930Z_bf8adb77` (2026-11-28T20:09:30Z)
 #> 
 #> ### 1. Offline Local AI Execution & Network Isolation
 #> 
-#> All automated natural language processing was executed strictly offline using `airgapllm` (v0.5.2, R 4.6.2) with **zero transmission of research data to external cloud APIs or third-party servers**. Inference was configured for local execution (`backend = "mock"`, endpoint class: `offline_mock`) under hardened container controls (`network_mode = "none"`, read-only root filesystem, all Linux capabilities dropped, `no-new-privileges`, read-only model volume mounts, and offline telemetry suppression). Automated pre-flight isolation checks (`preflight_isolation_check()`) returned **`PASS`** (attestation hash: `sha256:4a82f733da4b54010047be56e16e80e6f96c17ccc72035a1865fdb6abe0fd4f4`), confirming strict local/loopback confinement and proxy bypass prior to reading participant text.
+#> All automated natural language processing was executed strictly offline using `airgapllm` (v0.6.0, R 4.6.2) with **zero transmission of research data to external cloud APIs or third-party servers**. Inference was configured for local execution (`backend = "mock"`, endpoint class: `offline_mock`) under hardened container controls (`network_mode = "none"`, read-only root filesystem, all Linux capabilities dropped, `no-new-privileges`, read-only model volume mounts, and offline telemetry suppression). Automated pre-flight isolation checks (`preflight_isolation_check()`) returned **`PASS`** (attestation hash: `sha256:071f32de0e937e060d0e9454e9e2d780443331f712133f1eaf85dd1f848ed9ec`), confirming strict local/loopback confinement and proxy bypass prior to reading participant text.
 #> 
 #> ### 2. Pre-Inference De-Identification & Privacy Safeguards
 #> 
@@ -109,7 +109,7 @@ cat(generate_irb_narrative(res, protocol_id = "IRB-2026-001"))
 #> 
 #> | Control / Artifact | Verified Value |
 #> | :--- | :--- |
-#> | Isolation Pre-Flight Status | `PASS` (`sha256:4a82f733da4b54010047be56e16e80e6f96c17ccc72035a1865fdb6abe0fd4f4`) |
+#> | Isolation Pre-Flight Status | `PASS` (`sha256:071f32de0e937e060d0e9454e9e2d780443331f712133f1eaf85dd1f848ed9ec`) |
 #> | Endpoint Class | `offline_mock` |
 #> | Container Backend / Network | `mock` / `none` |
 #> | Container Image Digest | `not pinned` |
@@ -122,7 +122,7 @@ cat(generate_irb_narrative(res, protocol_id = "IRB-2026-001"))
 #> | Pre-Inference PII Policy | `redact` (`1` detections) |
 #> | Rows Processed (OK / Failed) | `2` (`2` / `0`) |
 #> | Audit Chain Head Hash | `N/A` |
-#> | Software Environment | `airgapllm 0.5.2` / `R 4.6.2` |
+#> | Software Environment | `airgapllm 0.6.0` / `R 4.6.2` |
 #> 
 #> #### Aggregate Pre-Inference PII Redaction Counts (Zero Raw Values Stored)
 #> 

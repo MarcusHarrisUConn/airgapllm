@@ -9,14 +9,14 @@
 Source:
 [`inst/CITATION`](https://github.com/MarcusHarrisUConn/airgapllm/blob/main/inst/CITATION)
 
-Harris M (2026). *airgapllm: Verifiably Offline Containerized Local LLM
-Workflows*. R package version 0.5.2,
-<https://github.com/MarcusHarrisUConn/airgapllm>.
+Harris M (2026). *airgapllm: Verifiably Offline Local Large Language
+Model Workflows*. R package version 0.6.0,
+<https://marcusharrisphd.com/airgapllm/>.
 
     @Manual{,
-      title = {airgapllm: Verifiably Offline Containerized Local LLM Workflows},
+      title = {airgapllm: Verifiably Offline Local Large Language Model Workflows},
       author = {Marcus Harris},
       year = {2026},
-      note = {R package version 0.5.2},
-      url = {https://github.com/MarcusHarrisUConn/airgapllm},
+      note = {R package version 0.6.0},
+      url = {https://marcusharrisphd.com/airgapllm/},
     }

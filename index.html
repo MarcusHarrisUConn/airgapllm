@@ -4,16 +4,22 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Verifiably Offline Containerized Local LLM Workflows • airgapllm</title>
+<title>Verifiably Offline Local Large Language Model Workflows • airgapllm</title>
+<!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="”image/svg+xml”" href="favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" sizes="any" href="favicon.ico">
+<link rel="manifest" href="site.webmanifest">
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/Source_Sans_Pro-0.5.0/font.css" rel="stylesheet">
 <link href="deps/Source_Serif_4-0.5.0/font.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Verifiably Offline Containerized Local LLM Workflows">
-<meta name="description" content="Provides a privacy-first workbench for running verifiably offline, containerized local large language models (Ollama, llama.cpp, and vLLM) on sensitive research data under IRB, HIPAA, and FERPA protocols. Generates hardened Docker and Apptainer container configurations with network isolation and pinned SHA-256 image and model-weight digests, executes deterministic pre-inference personally identifiable information (PII) detection, redaction, and keyed HMAC-SHA256 reversible pseudonymization, performs crash-resumable schema-enforced batch extraction into typed tibbles with structured repair retries, and maintains tamper-evident hash-chained JSONL audit trails alongside IRB protocol documentation.">
-<meta property="og:description" content="Provides a privacy-first workbench for running verifiably offline, containerized local large language models (Ollama, llama.cpp, and vLLM) on sensitive research data under IRB, HIPAA, and FERPA protocols. Generates hardened Docker and Apptainer container configurations with network isolation and pinned SHA-256 image and model-weight digests, executes deterministic pre-inference personally identifiable information (PII) detection, redaction, and keyed HMAC-SHA256 reversible pseudonymization, performs crash-resumable schema-enforced batch extraction into typed tibbles with structured repair retries, and maintains tamper-evident hash-chained JSONL audit trails alongside IRB protocol documentation.">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Verifiably Offline Local Large Language Model Workflows">
+<meta name="description" content="Provides a privacy-first workbench for running verifiably offline, containerized local large language models (Ollama, llama.cpp, and vLLM) on sensitive research data under Institutional Review Board (IRB), HIPAA, and FERPA protocols. Generates hardened Docker and Apptainer container configurations with network isolation and pinned SHA-256 image and model-weight digests, local GPU VRAM hardware sizing and runtime profiling, deterministic pre-inference personally identifiable information (PII) detection, redaction, and keyed HMAC-SHA256 reversible pseudonymization, quasi-identifier k-anonymity and l-diversity re-identification risk audits, crash-resumable schema-enforced and multi-pass consensus batch extraction into typed tibbles with structured repair retries, and tamper-evident hash-chained JSONL audit trails alongside IRB protocol narratives and compliance packets.">
+<meta property="og:description" content="Provides a privacy-first workbench for running verifiably offline, containerized local large language models (Ollama, llama.cpp, and vLLM) on sensitive research data under Institutional Review Board (IRB), HIPAA, and FERPA protocols. Generates hardened Docker and Apptainer container configurations with network isolation and pinned SHA-256 image and model-weight digests, local GPU VRAM hardware sizing and runtime profiling, deterministic pre-inference personally identifiable information (PII) detection, redaction, and keyed HMAC-SHA256 reversible pseudonymization, quasi-identifier k-anonymity and l-diversity re-identification risk audits, crash-resumable schema-enforced and multi-pass consensus batch extraction into typed tibbles with structured repair retries, and tamper-evident hash-chained JSONL audit trails alongside IRB protocol narratives and compliance packets.">
+<meta property="og:image" content="https://marcusharrisphd.com/airgapllm/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -23,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="index.html">airgapllm</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -65,10 +71,13 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="airgapllm">airgapllm<a class="anchor" aria-label="anchor" href="#airgapllm"></a>
-</h1></div>
+<div class="page-header">
+<img src="logo.png" class="logo" alt=""><h1 id="airgapllm-">airgapllm 
+<a class="anchor" aria-label="anchor" href="#airgapllm-"></a>
+</h1>
+</div>
 <!-- badges: start -->
-<!-- badges: end -->
+
 <blockquote>
 <p><strong>Verifiably offline, containerized local LLM workflows with PII redaction, schema-enforced batch extraction, and IRB/HIPAA audit trails in R.</strong></p>
 </blockquote>
@@ -219,6 +228,55 @@
 </ul>
 </div>
 <div class="section level2">
+<h2 id="quantitative-research-suite">Quantitative Research Suite<a class="anchor" aria-label="anchor" href="#quantitative-research-suite"></a>
+</h2>
+<p><code>airgapllm</code> is part of a six-package open-source R ecosystem for reproducible quantitative, psychometric, and clinical research:</p>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr>
+<th align="left">Package</th>
+<th align="left">Focus</th>
+<th align="left">Website</th>
+</tr></thead>
+<tbody>
+<tr>
+<td align="left"><code>specshiny</code></td>
+<td align="left">Interactive simulation design, power analysis, and reproducible code generation</td>
+<td align="left"><a href="https://marcusharrisphd.com/specshiny/" class="external-link uri">https://marcusharrisphd.com/specshiny/</a></td>
+</tr>
+<tr>
+<td align="left"><strong><code>airgapllm</code></strong></td>
+<td align="left"><strong>Verifiably offline local LLM workflows, PII/HIPAA controls, and IRB audit trails</strong></td>
+<td align="left"><a href="https://marcusharrisphd.com/airgapllm/" class="uri">https://marcusharrisphd.com/airgapllm/</a></td>
+</tr>
+<tr>
+<td align="left"><code>llmmetric</code></td>
+<td align="left">Psychometric reliability, Generalizability Theory, and prediction-powered inference for LLM coding</td>
+<td align="left"><a href="https://marcusharrisphd.com/llmmetric/" class="external-link uri">https://marcusharrisphd.com/llmmetric/</a></td>
+</tr>
+<tr>
+<td align="left"><code>statci</code></td>
+<td align="left">Statistical verification, calibration diagnostics, and manuscript auditing</td>
+<td align="left"><a href="https://marcusharrisphd.com/statci/" class="external-link uri">https://marcusharrisphd.com/statci/</a></td>
+</tr>
+<tr>
+<td align="left"><code>slurmpilot</code></td>
+<td align="left">Auto-profiling SLURM cluster orchestration and Shiny HPC offload</td>
+<td align="left"><a href="https://marcusharrisphd.com/slurmpilot/" class="external-link uri">https://marcusharrisphd.com/slurmpilot/</a></td>
+</tr>
+<tr>
+<td align="left"><code>rcapsule</code></td>
+<td align="left">Cryptographically attested R computational capsules and container handoff</td>
+<td align="left"><a href="https://marcusharrisphd.com/rcapsule/" class="external-link uri">https://marcusharrisphd.com/rcapsule/</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level2">
 <h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
 </h2>
 <p>MIT © Marcus Harris</p>
@@ -255,7 +313,14 @@
 </ul>
 </div>
 
-
+<div class="dev-status">
+<h2 data-toc-skip>Dev status</h2>
+<ul class="list-unstyled">
+<li><a href="https://github.com/MarcusHarrisUConn/airgapllm/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/MarcusHarrisUConn/airgapllm/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
+<li><a href="https://github.com/MarcusHarrisUConn/airgapllm/actions/workflows/pkgdown.yaml" class="external-link"><img src="https://github.com/MarcusHarrisUConn/airgapllm/actions/workflows/pkgdown.yaml/badge.svg" alt="pkgdown"></a></li>
+<li><a href="https://marcusharrisphd.com/airgapllm/LICENSE-text.html"><img src="https://img.shields.io/badge/License-MIT-264653.svg" alt="License: MIT"></a></li>
+</ul>
+</div>
 
   </aside>
 </div>

@@ -1,5 +1,24 @@
 # Changelog
 
+## airgapllm 0.6.0
+
+### Flagship Ecosystem Polish & Automated Live PDF Publishing
+
+- Wired TinyTeX (`r-lib/actions/setup-tinytex@v2`) and fail-fast PDF
+  builds (`docs/airgapllm-manual.pdf` via `R CMD Rd2pdf` and
+  `docs/airgapllm-guide.pdf` via
+  [`rmarkdown::render()`](https://pkgs.rstudio.com/rmarkdown/reference/render.html))
+  directly into `.github/workflows/pkgdown.yaml` (normalized workflow
+  name to `pkgdown`), eliminating live GitHub Pages PDF 404s.
+- Added bespoke package hex logo (`man/figures/logo.png`), live GitHub
+  Actions (`R-CMD-check`, `pkgdown`) and `MIT` license badges, and a
+  Quantitative Research Suite cross-reference table in `README.md`.
+- Completed final CRAN submission polish across `DESCRIPTION` (expanded
+  `Title` without unexpanded acronyms and updated `Description` covering
+  k-anonymity/l-diversity, consensus extraction, hardware sizing, and
+  compliance packets), `inst/CITATION`,
+  `inst/guides/airgapllm-guide.Rmd`, and `cran-comments.md`.
+
 ## airgapllm 0.5.2
 
 - Upgraded `is_symlink_path()` in `R/security.R` with canonical

@@ -5,7 +5,7 @@
 #' Renders standardized Markdown or Quarto Methods and Data-Security protocol
 #' boilerplate populated directly from a verified [airgap_extract()] result,
 #' `airgap_run_manifest`, `airgap_audit_entry`, or hash-chained JSONL audit log
-#' file. Never includes raw participant text or sensitive PII values—only
+#' file. Never includes raw participant text or sensitive PII values, only
 #' cryptographic provenance digests, isolation attestations, and aggregate PII
 #' redaction counts.
 #'

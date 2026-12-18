@@ -1,6 +1,7 @@
 # Adversarial Red-Team & Security Regression Test Suite (v0.2.0)
 
 test_that("SSRF & URL parser bypass gauntlet rejects all ambiguous and non-canonical endpoints", {
+  skip_if_not_installed("withr")
   ssrf_payloads <- c(
     # IPv6-mapped IPv4 & non-canonical IPv6
     "http://[::ffff:169.254.169.254]/latest/meta-data/",
@@ -100,6 +101,7 @@ test_that("SSRF & URL parser bypass gauntlet rejects all ambiguous and non-canon
 })
 
 test_that("container emitters and model verifier block shell/YAML/Apptainer injection and symlink escapes", {
+  skip_if_not_installed("withr")
   dig <- paste0("sha256:", strrep("a", 64))
 
   # 1. Apptainer %post / newline injection via image
@@ -223,6 +225,7 @@ test_that("container emitters and model verifier block shell/YAML/Apptainer inje
 })
 
 test_that("cryptographic vault v2 enforces HKDF key separation, fresh salt/IV, constant-time MAC, and 0600 permissions", {
+  skip_if_not_installed("withr")
   key <- pii_vault_key()
   wrong_key <- pii_vault_key()
 
@@ -404,6 +407,7 @@ test_that("PII engine defeats Unicode homoglyphs/zero-width obfuscators, enforce
 })
 
 test_that("airgap_extract mitigates prompt injection via delimited framing and post-inference PII scanning", {
+  skip_if_not_installed("withr")
   df <- tibble::tibble(
     id = "INJ_1",
     text = paste(
@@ -496,6 +500,7 @@ test_that("airgap_extract mitigates prompt injection via delimited framing and p
 })
 
 test_that("checkpoints and audit logs defeat corrupted UTF-8, NUL bytes, insertions, and obfuscated metadata PII", {
+  skip_if_not_installed("withr")
   df <- tibble::tibble(id = c("R1", "R2", "R3"), txt = c("Clean one.", "Clean two.", "Clean three."))
   sc <- extraction_schema(label = schema_field("enum", values = c("a", "b")))
   ck <- withr::local_tempfile(fileext = ".jsonl")

@@ -316,8 +316,12 @@ checkpoint_load <- function(path, schema_digest, prompt_template_hash, pii_polic
   # Rewrite clean prefix atomically if trailing line was truncated
   if (isTRUE(recovered_partial)) {
     tmp_path <- paste0(path, ".recover.", Sys.getpid())
+    on.exit(if (file.exists(tmp_path)) unlink(tmp_path), add = TRUE)
     writeLines(valid_lines, con = tmp_path, useBytes = TRUE)
-    file.rename(tmp_path, path)
+    if (!isTRUE(suppressWarnings(file.rename(tmp_path, path)))) {
+      file.copy(tmp_path, path, overwrite = TRUE)
+      unlink(tmp_path)
+    }
   }
 
   list(exists = TRUE, rows = rows, recovered_partial = recovered_partial)

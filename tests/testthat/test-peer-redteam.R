@@ -7,6 +7,7 @@
 # ==============================================================================
 
 test_that("C-01: cli::cli_abort never executes glue expressions in untrusted inputs", {
+  skip_if_not_installed("withr")
   # 1. Tampered audit_log.jsonl across audit_log_append, generate_irb_narrative, export_irb_compliance_packet
   f_pwn <- withr::local_tempfile(pattern = "rce_audit_")
   if (file.exists(f_pwn)) unlink(f_pwn)
@@ -92,6 +93,7 @@ test_that("C-01: cli::cli_abort never executes glue expressions in untrusted inp
 })
 
 test_that("C-02: audit logs and IRB compliance packets block raw PHI across all fields and artifacts", {
+  skip_if_not_installed("withr")
   d <- withr::local_tempdir()
 
   # 1. Raw PHI in decoding_params rejected
@@ -295,6 +297,7 @@ test_that("H-02: container env cannot override mandatory offline/loopback variab
 })
 
 test_that("H-03: pii_vault_load refuses unencrypted vault downgrade when key supplied or require_encrypted = TRUE", {
+  skip_if_not_installed("withr")
   key <- pii_vault_key()
   ps <- pii_pseudonymize("Contact jane@clinic.org.", key = key)
   f_plain <- withr::local_tempfile(fileext = ".vault.json")
@@ -318,6 +321,7 @@ test_that("H-03: pii_vault_load refuses unencrypted vault downgrade when key sup
 })
 
 test_that("H-04: symlink write targets are rejected across compliance packets, vaults, logs, checkpoints, and emitters", {
+  skip_if_not_installed("withr")
   skip_on_os("windows")
   d <- withr::local_tempdir()
   victim <- file.path(d, "victim.txt")
@@ -384,6 +388,7 @@ test_that("H-04: symlink write targets are rejected across compliance packets, v
 })
 
 test_that("H-05: verify_model_digest detects hidden dotfiles, hidden symlinks, and parent-directory symlinks", {
+  skip_if_not_installed("withr")
   skip_on_os("windows")
   d <- withr::local_tempdir()
   mdir <- file.path(d, "model")
@@ -542,6 +547,7 @@ test_that("H-08: k-anonymity and l-diversity defeat NA-QI escape, key collisions
 })
 
 test_that("H-09: checkpoints verify model identity, detect input-text drift, and omit raw PHI from .error", {
+  skip_if_not_installed("withr")
   ck <- withr::local_tempfile(fileext = ".ckpt.jsonl")
   sc <- extraction_schema(lbl = schema_field("enum", values = c("low", "high")))
 
@@ -723,6 +729,7 @@ test_that("M-04: chunk_clinical_texts prevents duplicate-chunk explosions and ho
 })
 
 test_that("M-05: IPv6 [::1] NO_PROXY check, forbidden extra_args, and leading-dash model_dir are enforced", {
+  skip_if_not_installed("withr")
   # 1. IPv6 [::1] endpoint fails strict_proxy when NO_PROXY omits ::1, and passes when ::1 is present
   withr::local_envvar(c(HTTP_PROXY = "http://proxy.corp:3128", NO_PROXY = "127.0.0.1,localhost"))
   pf_fail <- preflight_isolation_check(endpoint = "http://[::1]:11434", strict_proxy = TRUE)
@@ -749,6 +756,7 @@ test_that("M-05: IPv6 [::1] NO_PROXY check, forbidden extra_args, and leading-da
 })
 
 test_that("M-06: pii_reidentify uses single-pass replacement and IRB tools support consensus parity", {
+  skip_if_not_installed("withr")
   # 1. Single-pass pii_reidentify prevents double-substitution when one value contains another token
   k <- pii_vault_key()
   v <- pii_pseudonymize(c("alice@clinic.org", "bob@clinic.org"), key = k)$vault
@@ -881,6 +889,7 @@ test_that("L-03: neutralize_prompt_delimiters neutralizes whitespace and attribu
 # ==============================================================================
 
 test_that("v0.5.1: Windows/Linux/macOS os_info strings pass audit & IRB packet while blocking smuggled PII", {
+  skip_if_not_installed("withr")
   d <- withr::local_tempdir()
   os_strings <- c(
     "Windows Server 2022 x64 (build 20348) x86-64",

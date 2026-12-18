@@ -17,8 +17,8 @@ knitr::opts_chunk$set(
 ## Overview
 
 Clinical, behavioral, educational, and medical researchers routinely analyze
-rich unstructured text—therapy progress notes, EMA journals, student writing,
-and patient narratives—that **cannot be transmitted to external cloud LLM APIs**
+rich unstructured text (therapy progress notes, EMA journals, student writing,
+and patient narratives) that **cannot be transmitted to external cloud LLM APIs**
 under IRB, HIPAA, or FERPA data-use agreements.
 
 `airgapllm` provides a complete, privacy-first R workbench for **verifiably

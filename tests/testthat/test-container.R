@@ -58,6 +58,7 @@ test_that("airgap_container_spec creates hardened specs for all backends", {
 })
 
 test_that("emit_docker_run emits hardened air-gapped CLI commands and scripts", {
+  skip_if_not_installed("withr")
   dig <- paste0("sha256:", strrep("b", 64))
   spec <- airgap_container_spec(
     backend = "llama.cpp",
@@ -122,6 +123,7 @@ test_that("emit_docker_run emits hardened air-gapped CLI commands and scripts", 
 })
 
 test_that("emit_docker_compose produces valid hardened YAML for airgap and internal modes", {
+  skip_if_not_installed("withr")
   dig <- paste0("sha256:", strrep("c", 64))
 
   spec_none <- airgap_container_spec(
@@ -159,6 +161,7 @@ test_that("emit_docker_compose produces valid hardened YAML for airgap and inter
 })
 
 test_that("emit_apptainer_def generates valid HPC Apptainer recipes", {
+  skip_if_not_installed("withr")
   dig <- paste0("sha256:", strrep("d", 64))
   mod_dig <- paste0("sha256:", strrep("e", 64))
   spec <- airgap_container_spec(
@@ -183,6 +186,7 @@ test_that("emit_apptainer_def generates valid HPC Apptainer recipes", {
 })
 
 test_that("verify_model_digest verifies single files and sharded directories", {
+  skip_if_not_installed("withr")
   tmp_file <- withr::local_tempfile(fileext = ".gguf")
   writeBin(charToRaw("deterministic-model-weights-v1"), tmp_file)
 
@@ -264,6 +268,7 @@ test_that("is_loopback_endpoint strictly rejects all non-loopback and spoofed UR
 })
 
 test_that("preflight_isolation_check verifies hardened posture, model SHA, proxies, and signing", {
+  skip_if_not_installed("withr")
   dig <- paste0("sha256:", strrep("1", 64))
   tmp_model <- withr::local_tempfile(fileext = ".gguf")
   writeBin(charToRaw("verified-gguf-payload"), tmp_model)

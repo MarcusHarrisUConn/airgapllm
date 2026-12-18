@@ -1,6 +1,7 @@
 # Targeted Coverage-Gap & Latent-Bug Regression Tests (v0.4.0)
 
 test_that("latent bug regressions: 0-byte checkpoint header, pseudonym output leak, and malformed audit tail", {
+  skip_if_not_installed("withr")
   sc <- extraction_schema(
     summary = schema_field("character"),
     label = schema_field("enum", values = c("ok", "alert"))
@@ -60,6 +61,7 @@ test_that("latent bug regressions: 0-byte checkpoint header, pseudonym output le
 })
 
 test_that("schema, utils, security, and vault v1/v2 validation branches are thoroughly exercised", {
+  skip_if_not_installed("withr")
   # Utils: raw keys (<16 bytes rejected, 16-byte raw accepted & hashed, passphrase hashed)
   expect_error(airgapllm:::normalize_secret_key(raw(8)), class = "airgap_key_error")
   expect_length(airgapllm:::normalize_secret_key(openssl::rand_bytes(16L)), 32L)
@@ -153,6 +155,7 @@ test_that("schema, utils, security, and vault v1/v2 validation branches are thor
 })
 
 test_that("audit, checkpoint, runtime, container, and workflow edge-case branches are covered", {
+  skip_if_not_installed("withr")
   # Audit log edge cases: empty log read, print, verify malformed/forbidden/undeclared/missing hash, PII in run_id
   empty_aud <- withr::local_tempfile(fileext = ".jsonl")
   file.create(empty_aud)

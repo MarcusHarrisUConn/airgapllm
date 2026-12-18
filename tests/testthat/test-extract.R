@@ -119,6 +119,7 @@ test_that("local HTTP runtimes reject remote URLs and use loopback + noproxy tra
 })
 
 test_that("airgap_extract enforces pre-inference PII redaction and pseudonymization before prompting", {
+  skip_if_not_installed("withr")
   df <- tibble::tibble(
     note_id = c("N1", "N2"),
     text = c(
@@ -227,6 +228,7 @@ test_that("airgap_extract performs structured repair retries on malformed output
 })
 
 test_that("airgap_extract checkpointing resumes cleanly after mid-batch crash and partial writes", {
+  skip_if_not_installed("withr")
   df <- tibble::tibble(
     doc_id = sprintf("D%02d", 1:10),
     text = paste("Patient: Alice Smith (alice@med.org) entry number", 1:10)

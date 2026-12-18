@@ -106,6 +106,7 @@ test_that("apply_k_anonymity enforces k-anonymity & l-diversity under suppress_r
 })
 
 test_that("airgap_extract_consensus aggregates multi-seed and crossed prompt passes accurately", {
+  skip_if_not_installed("withr")
   df <- tibble::tibble(
     id = c("U1", "U2", "U3"),
     note = c(

@@ -53,7 +53,7 @@ Addresses all **21 confirmed findings** (2 CRITICAL, 9 HIGH, 7 MEDIUM, 3 LOW) fr
 ## New Research-Workflow Capabilities
 
 * **Quasi-Identifier & k-Anonymity / l-Diversity Risk Auditor (`R/anonymity.R`)**:
-  - Added `assess_reidentification_risk()` quantifying equivalence class distributions, minimum/median $k$, sample uniques, $k$-anonymity violations, prosecutor and journalist re-identification risk metrics, and optional distinct $l$-diversity for sensitive outcomes—never logging raw participant values.
+  - Added `assess_reidentification_risk()` quantifying equivalence class distributions, minimum/median $k$, sample uniques, $k$-anonymity violations, prosecutor and journalist re-identification risk metrics, and optional distinct $l$-diversity for sensitive outcomes, never logging raw participant values.
   - Added `apply_k_anonymity()` supporting safe row suppression (`"suppress_rows"`) and progressive rare-class masking (`"mask_rare"`, automatically absorbing smallest residual classes so masked fallback groups strictly satisfy `k_min` and `l_min`), returning privacy-safe tables alongside before/after risk reductions.
 * **Multi-Pass Consensus & Self-Consistency Extraction (`R/consensus.R`)**:
   - Added `airgap_extract_consensus()` running deterministic multi-pass extractions across multiple random seeds and/or prompt variants (including full crossed `seeds x prompt_templates` designs), aggregating categorical/logical fields by majority vote (`tie_policy = c("first", "na")`) and numeric/integer fields by median, trimmed mean, or mean.

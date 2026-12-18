@@ -115,6 +115,7 @@ test_that("estimate_vram_requirements scales monotonically and recommends valid 
 })
 
 test_that("pii_vault_rotate_key re-encrypts vaults atomically under a new key preserving re-identification", {
+  skip_if_not_installed("withr")
   k1 <- pii_vault_key()
   k2 <- pii_vault_key()
   vf <- withr::local_tempfile(fileext = ".vault.json")
@@ -148,6 +149,7 @@ test_that("pii_vault_rotate_key re-encrypts vaults atomically under a new key pr
 })
 
 test_that("export_irb_compliance_packet builds a verified, SHA-256-sealed, zero-PII audit directory", {
+  skip_if_not_installed("withr")
   data("synthetic_notes", package = "airgapllm")
   sub_df <- synthetic_notes[1:5, ]
 
@@ -223,6 +225,7 @@ test_that("export_irb_compliance_packet builds a verified, SHA-256-sealed, zero-
 })
 
 test_that("airgap_extract handles 0-row data frames and Windows-1252 / Latin-1 clinical exports safely", {
+  skip_if_not_installed("withr")
   sc <- extraction_schema(
     mood = schema_field("enum", values = c("calm", "anxious")),
     score = schema_field("integer", min = 0L, max = 10L)

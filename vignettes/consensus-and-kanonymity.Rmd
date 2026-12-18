@@ -29,7 +29,7 @@ running production extractions and sharing derived tables with collaborators:
    `assess_reidentification_risk()` and enforce $k$-anonymity and
    $l$-diversity with `apply_k_anonymity()`.
 3. **Which quantization, context window, and batch size best fit our lab GPU
-   or HPC allocation—and how long will 10,000 rows take?** Size hardware with
+   or HPC allocation, and how long will 10,000 rows take?** Size hardware with
    `recommend_runtime_config()` and measure real pilot throughput with
    `benchmark_local_runtime()`.
 

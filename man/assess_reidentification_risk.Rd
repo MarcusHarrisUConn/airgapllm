@@ -64,7 +64,7 @@ quasi-identifiers (for example \code{age_band}, \code{zip3}, \code{gender}, \cod
 quantify $k$-anonymity compliance, prosecutor and journalist
 re-identification risks, sample uniqueness, and optional distinct
 $l$-diversity for a sensitive outcome column. Equivalence class diagnostics
-use opaque integer class IDs and aggregate counts only—never logging raw
+use opaque integer class IDs and aggregate counts only, never logging raw
 participant records.
 }
 \examples{

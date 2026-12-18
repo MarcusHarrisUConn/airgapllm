@@ -42,7 +42,7 @@ synthetic_notes[, c("note_id", "domain", "site", "wave", "contains_synthetic_phi
 
 Before starting any extraction job, run `pii_audit_dataframe()` to inspect
 entity density, trigger HIPAA Safe Harbor alerts, detect Unicode obfuscators,
-and inspect strictly redacted preview snippets—with **zero raw PII** printed
+and inspect strictly redacted preview snippets, with **zero raw PII** printed
 or stored in the audit object:
 
 ```{r dry-run}
@@ -90,7 +90,7 @@ waves is valuable, `pii_pseudonymize()` maps identifiers deterministically via
 `airgapllm_vault_v2` file (`AES-256-CBC` + constant-time Encrypt-then-MAC
 `HMAC-SHA256`, `0600` owner-only permissions).
 
-Periodically—or when lab personnel rotate off a protocol—rotate the vault's
+Periodically, or when lab personnel rotate off a protocol, rotate the vault's
 at-rest encryption key atomically with `pii_vault_rotate_key()` while keeping
 historical pseudonym tokens seamlessly re-identifiable:
 
@@ -168,10 +168,10 @@ audit_log_verify(audit_path)
 
 ## Step 5: Export a Self-Contained, SHA-256-Sealed IRB Compliance Packet
 
-Finally, bundle every compliance artifact—the verified hash-chained audit log,
+Finally, bundle every compliance artifact (the verified hash-chained audit log,
 pre-flight isolation attestation, hardened Docker/Compose/Apptainer container
-configs, Markdown and Quarto IRB narratives, and a SHA-256 `packet_manifest.json`
-—into one self-contained, zero-PII review directory via
+configs, Markdown and Quarto IRB narratives, and a SHA-256 `packet_manifest.json`)
+into one self-contained, zero-PII review directory via
 `export_irb_compliance_packet()`:
 
 ```{r compliance-packet}

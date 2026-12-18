@@ -602,7 +602,7 @@ airgap_extract_consensus <- function(
 #' Access Long-Format Passes and Per-Field Diagnostics from Consensus Extractions
 #'
 #' Retrieves the long-format pass table (`unit_id`, `pass_id`, `prompt_id`,
-#' `seed`, and all extracted fields—directly compatible with multi-facet
+#' `seed`, and all extracted fields, directly compatible with multi-facet
 #' psychometric reliability modeling such as generalizability studies) or the
 #' per-field agreement summary table from an [airgap_extract_consensus()]
 #' result.

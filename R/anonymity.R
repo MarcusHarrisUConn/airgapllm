@@ -39,7 +39,7 @@ build_equivalence_keys <- function(data, quasi_ids, include_na = TRUE) {
 #' quantify $k$-anonymity compliance, prosecutor and journalist
 #' re-identification risks, sample uniqueness, and optional distinct
 #' $l$-diversity for a sensitive outcome column. Equivalence class diagnostics
-#' use opaque integer class IDs and aggregate counts only—never logging raw
+#' use opaque integer class IDs and aggregate counts only, never logging raw
 #' participant records.
 #'
 #' @param data A data frame or tibble to audit.

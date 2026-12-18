@@ -69,7 +69,7 @@ packet is scanned for accidental raw PII before sealing.
 df <- tibble::tibble(id = c("N1", "N2"), txt = c("Dr. Jane Doe visited.", "Mood stable."))
 sc <- extraction_schema(mood = schema_field("enum", values = c("calm", "anxious")))
 res <- airgap_extract(df, "txt", sc, runtime_mock(), id_col = "id")
-pkt_dir <- file.path(tempdir(), "demo_irb_packet")
+pkt_dir <- tempfile("demo_irb_packet_")
 pkt <- export_irb_compliance_packet(
   pkt_dir,
   extraction = res,

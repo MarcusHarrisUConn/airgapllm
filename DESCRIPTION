@@ -5,17 +5,19 @@ Authors@R:
     person("Marcus", "Harris", , "marcus.harris.uconn@gmail.com", role = c("aut", "cre", "cph"))
 Description: Provides a privacy-first workbench for running verifiably offline,
     containerized local large language models ('Ollama', 'llama.cpp', and
-    'vLLM') on sensitive research data under Institutional Review Board
-    ('IRB'), 'HIPAA', and 'FERPA' protocols. Generates hardened 'Docker' and
-    'Apptainer' container configurations with network isolation and pinned
-    'SHA-256' image and model-weight digests, local GPU VRAM hardware sizing
-    and runtime profiling, deterministic pre-inference personally identifiable
-    information (PII) detection, redaction, and keyed 'HMAC-SHA256' reversible
-    pseudonymization, quasi-identifier k-anonymity and l-diversity
-    re-identification risk audits, crash-resumable schema-enforced and
-    multi-pass consensus batch extraction into typed tibbles with structured
-    repair retries, and tamper-evident hash-chained 'JSONL' audit trails
-    alongside 'IRB' protocol narratives and compliance packets.
+    'vLLM') on sensitive research text under Institutional Review Board,
+    Health Insurance Portability and Accountability Act, and Family
+    Educational Rights and Privacy Act protocols. Generates hardened 'Docker'
+    and 'Apptainer' container configurations with network isolation, pinned
+    256-bit cryptographic image and model-weight digests, graphics memory
+    sizing, and local runtime profiling. Performs deterministic pre-inference
+    personally identifiable information detection, redaction, and
+    cryptographically keyed reversible pseudonymization alongside
+    quasi-identifier k-anonymity and l-diversity re-identification risk audits.
+    Supports crash-resumable schema-enforced and multi-pass consensus batch
+    extraction into typed data frames with structured repair retries,
+    tamper-evident hash-chained audit logs, and Institutional Review Board
+    protocol narratives and compliance packets.
 License: MIT + file LICENSE
 URL: https://marcusharrisphd.com/airgapllm/, https://github.com/MarcusHarrisUConn/airgapllm
 BugReports: https://github.com/MarcusHarrisUConn/airgapllm/issues

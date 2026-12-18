@@ -1,4 +1,5 @@
 test_that("audit_log_append and audit_log_verify maintain a tamper-evident hash chain", {
+  skip_if_not_installed("withr")
   log_file <- withr::local_tempfile(fileext = ".audit.jsonl")
   spec <- airgap_container_spec(
     backend = "ollama",
@@ -94,6 +95,7 @@ test_that("audit_log_append and audit_log_verify maintain a tamper-evident hash 
 })
 
 test_that("audit_log_append enforces strict zero-PII-leakage invariants", {
+  skip_if_not_installed("withr")
   log_file <- withr::local_tempfile(fileext = ".jsonl")
 
   # Forbidden raw text keys at top level or nested
@@ -138,6 +140,7 @@ test_that("audit_log_append enforces strict zero-PII-leakage invariants", {
 })
 
 test_that("generate_irb_narrative renders verified Markdown and Quarto protocols without PII", {
+  skip_if_not_installed("withr")
   log_file <- withr::local_tempfile(fileext = ".audit.jsonl")
   spec <- airgap_container_spec(
     backend = "llama.cpp",

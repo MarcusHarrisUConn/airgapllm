@@ -135,6 +135,7 @@ test_that("pii_pseudonymize and pii_reidentify are deterministic, keyed, and los
 })
 
 test_that("encrypted PII vault protects secrets at rest and rejects wrong keys or tampering", {
+  skip_if_not_installed("withr")
   key <- pii_vault_key()
   wrong_key <- pii_vault_key()
   vault_file <- withr::local_tempfile(fileext = ".vault.json")

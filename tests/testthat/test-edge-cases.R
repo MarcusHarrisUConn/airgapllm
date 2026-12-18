@@ -1,5 +1,6 @@
 test_that("airgap_extract handles verified_deidentified, NA rows, retry_failed, and preserves .Random.seed", {
-  set.seed(2026)
+  skip_if_not_installed("withr")
+  withr::local_seed(2026)
   seed_before <- .Random.seed
 
   df <- tibble::tibble(
@@ -53,6 +54,7 @@ test_that("airgap_extract handles verified_deidentified, NA rows, retry_failed, 
 })
 
 test_that("PII config modes, unencrypted vaults, and audit edge cases work cleanly", {
+  skip_if_not_installed("withr")
   # detect_unlabeled_names = FALSE catches titled/role names but ignores plain capitalized pairs
   cfg_strict <- pii_config(detect_unlabeled_names = FALSE)
   txt <- "Dr. Jane Doe spoke with Maya Lin; Patient: Marcus Harris."

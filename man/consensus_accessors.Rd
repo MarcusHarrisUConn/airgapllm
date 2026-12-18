@@ -20,7 +20,7 @@ per-field agreement diagnostics (\code{consensus_diagnostics()}).
 }
 \description{
 Retrieves the long-format pass table (\code{unit_id}, \code{pass_id}, \code{prompt_id},
-\code{seed}, and all extracted fields—directly compatible with multi-facet
+\code{seed}, and all extracted fields, directly compatible with multi-facet
 psychometric reliability modeling such as generalizability studies) or the
 per-field agreement summary table from an \code{\link[=airgap_extract_consensus]{airgap_extract_consensus()}}
 result.

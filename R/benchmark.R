@@ -179,7 +179,7 @@ recommend_runtime_config <- function(
     overhead_gb = if (fallback_used) 0.6 else if (cpu_only) 0.8 else 1.2
   )
 
-  # Container host memory & shared memory sizing — strictly capped at physical host ram_gb
+  # Container host memory & shared memory sizing, strictly capped at physical host ram_gb
   if (ram_gb >= 1) {
     ram_cap_gb <- as.integer(floor(ram_gb))
     target_mem_gb <- max(4L, as.integer(floor(min(ram_gb * 0.75, max(8, best$estimated_vram_gb * 1.5)))))

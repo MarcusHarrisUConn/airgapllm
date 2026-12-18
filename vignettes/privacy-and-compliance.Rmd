@@ -99,7 +99,7 @@ identical(restored, notes)
 HPC Slurm jobs hit walltime limits and workstations occasionally restart
 mid-run. `airgap_extract()` writes each completed row atomically to a JSONL
 checkpoint ledger (storing only `row_id`, validated schema fields, status, and
-`input_sha256`—never raw input text).
+`input_sha256`, never raw input text).
 
 Here we simulate a hard crash after processing 3 of 8 rows, and then resume
 seamlessly:

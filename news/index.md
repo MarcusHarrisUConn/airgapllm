@@ -211,8 +211,8 @@ permanent regression tests in `tests/testthat/test-peer-redteam.R`:
     quantifying equivalence class distributions, minimum/median $`k`$,
     sample uniques, $`k`$-anonymity violations, prosecutor and
     journalist re-identification risk metrics, and optional distinct
-    $`l`$-diversity for sensitive outcomes—never logging raw participant
-    values.
+    $`l`$-diversity for sensitive outcomes, never logging raw
+    participant values.
   - Added
     [`apply_k_anonymity()`](https://marcusharrisphd.com/airgapllm/reference/apply_k_anonymity.md)
     supporting safe row suppression (`"suppress_rows"`) and progressive

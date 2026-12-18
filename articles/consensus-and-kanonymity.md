@@ -19,8 +19,8 @@ with collaborators:
     and enforce $`k`$-anonymity and $`l`$-diversity with
     [`apply_k_anonymity()`](https://marcusharrisphd.com/airgapllm/reference/apply_k_anonymity.md).
 3.  **Which quantization, context window, and batch size best fit our
-    lab GPU or HPC allocation—and how long will 10,000 rows take?** Size
-    hardware with
+    lab GPU or HPC allocation, and how long will 10,000 rows take?**
+    Size hardware with
     [`recommend_runtime_config()`](https://marcusharrisphd.com/airgapllm/reference/recommend_runtime_config.md)
     and measure real pilot throughput with
     [`benchmark_local_runtime()`](https://marcusharrisphd.com/airgapllm/reference/benchmark_local_runtime.md).
@@ -121,7 +121,7 @@ head(consensus_passes(cons_res), 8L)
 audit_log_verify(audit_file)
 #> <airgap_audit_verification> [VALID]
 #>   Entries verified: 1
-#>   Chain head hash:  sha256:acf87438993aceb877f3805e6f07dabe0dcc2b5e18e1bf0c4bf8570a367ec614
+#>   Chain head hash:  sha256:889160b5d1fd7217008a6d5640f1c8951587fd4fb460e63d00168f12fd2f566f
 ```
 
 ## 2. Quasi-Identifier $`k`$-Anonymity & $`l`$-Diversity Export Audits
@@ -280,7 +280,7 @@ bm
 #> <airgap_benchmark> [mock | llama3.1:8b-instruct-q4_K_M]
 #>   Sample rows:     8 (succeeded=8 [100%], failed=0)
 #>   Repair retries:  1 total (12.5% of rows retried)
-#>   Throughput:      333.33 rows/sec (elapsed=0.024s)
-#>   Latency (ms):    p50=1 | p95=3.3 | mean=1.38 (range 0-4)
-#>   Projected ETA:   30.0 sec for 10000 rows
+#>   Throughput:      363.64 rows/sec (elapsed=0.022s)
+#>   Latency (ms):    p50=1 | p95=2.95 | mean=1.12 (range 0-4)
+#>   Projected ETA:   27.5 sec for 10000 rows
 ```

@@ -98,7 +98,7 @@ An S3 object of class `"airgap_compliance_packet"` containing `out_dir`,
 df <- tibble::tibble(id = c("N1", "N2"), txt = c("Dr. Jane Doe visited.", "Mood stable."))
 sc <- extraction_schema(mood = schema_field("enum", values = c("calm", "anxious")))
 res <- airgap_extract(df, "txt", sc, runtime_mock(), id_col = "id")
-pkt_dir <- file.path(tempdir(), "demo_irb_packet")
+pkt_dir <- tempfile("demo_irb_packet_")
 pkt <- export_irb_compliance_packet(
   pkt_dir,
   extraction = res,
@@ -107,9 +107,9 @@ pkt <- export_irb_compliance_packet(
 )
 pkt
 #> <airgap_compliance_packet> [AUDIT: VERIFIED]
-#>   Directory:     /tmp/RtmpcWDmac/demo_irb_packet
+#>   Directory:     /tmp/Rtmpkfz7HL/demo_irb_packet_1985102f0d35
 #>   Artifacts:     4 file(s) + packet_manifest.json
-#>   Audit head:    sha256:964ef8a5585d84697f216fa9c99cce7fe21826ab26cd25512ee88621bafce274
-#>   Packet digest: sha256:eceda0037993a670eca3cc9ca469da7bd6c4b2060334c6ce43d3bcd3aecc7ef6
+#>   Audit head:    sha256:00b7a3a5dab4ce05fd8f9ec55407f7978ef20a958f5b6e3f89acb20118923b19
+#>   Packet digest: sha256:efe745645a8d61f1313f243080ea81acfc08e1d731416d0474d804df1194d52e
 unlink(pkt_dir, recursive = TRUE)
 ```

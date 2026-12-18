@@ -5,7 +5,7 @@ protocol boilerplate populated directly from a verified
 [`airgap_extract()`](https://marcusharrisphd.com/airgapllm/reference/airgap_extract.md)
 result, `airgap_run_manifest`, `airgap_audit_entry`, or hash-chained
 JSONL audit log file. Never includes raw participant text or sensitive
-PII values—only cryptographic provenance digests, isolation
+PII values, only cryptographic provenance digests, isolation
 attestations, and aggregate PII redaction counts.
 
 ## Usage
@@ -85,11 +85,11 @@ cat(generate_irb_narrative(res, protocol_id = "IRB-2026-001"))
 #> 
 #> - **Protocol ID:** IRB-2026-001
 #> - **Regulatory Scope:** HIPAA / IRB
-#> - **Run ID:** `run_20261128T203809Z_7cf0ed7e` (2026-11-28T20:38:09Z)
+#> - **Run ID:** `run_20261218T163651Z_7d6d5164` (2026-12-18T16:36:51Z)
 #> 
 #> ### 1. Offline Local AI Execution & Network Isolation
 #> 
-#> All automated natural language processing was executed strictly offline using `airgapllm` (v0.6.0, R 4.6.2) with **zero transmission of research data to external cloud APIs or third-party servers**. Inference was configured for local execution (`backend = "mock"`, endpoint class: `offline_mock`) under hardened container controls (`network_mode = "none"`, read-only root filesystem, all Linux capabilities dropped, `no-new-privileges`, read-only model volume mounts, and offline telemetry suppression). Automated pre-flight isolation checks (`preflight_isolation_check()`) returned **`PASS`** (attestation hash: `sha256:8d3392fd5c64da6da457cef880cd559760275d331179b85477c14ed5cb785d8e`), confirming strict local/loopback confinement and proxy bypass prior to reading participant text.
+#> All automated natural language processing was executed strictly offline using `airgapllm` (v0.6.0, R 4.6.2) with **zero transmission of research data to external cloud APIs or third-party servers**. Inference was configured for local execution (`backend = "mock"`, endpoint class: `offline_mock`) under hardened container controls (`network_mode = "none"`, read-only root filesystem, all Linux capabilities dropped, `no-new-privileges`, read-only model volume mounts, and offline telemetry suppression). Automated pre-flight isolation checks (`preflight_isolation_check()`) returned **`PASS`** (attestation hash: `sha256:14e695d8c50f6c2711d3dda74c10f1b85c4e221d7ce6d9b94bc197ee1d7ab8aa`), confirming strict local/loopback confinement and proxy bypass prior to reading participant text.
 #> 
 #> ### 2. Pre-Inference De-Identification & Privacy Safeguards
 #> 
@@ -109,7 +109,7 @@ cat(generate_irb_narrative(res, protocol_id = "IRB-2026-001"))
 #> 
 #> | Control / Artifact | Verified Value |
 #> | :--- | :--- |
-#> | Isolation Pre-Flight Status | `PASS` (`sha256:8d3392fd5c64da6da457cef880cd559760275d331179b85477c14ed5cb785d8e`) |
+#> | Isolation Pre-Flight Status | `PASS` (`sha256:14e695d8c50f6c2711d3dda74c10f1b85c4e221d7ce6d9b94bc197ee1d7ab8aa`) |
 #> | Endpoint Class | `offline_mock` |
 #> | Container Backend / Network | `mock` / `none` |
 #> | Container Image Digest | `not pinned` |

@@ -122,8 +122,8 @@ HMAC-SHA256 digest used in each pseudonym token. Defaults to <code>10L</code>.</
 <span class="r-in"><span><span class="va">docs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Dr. Jane Doe called (555) 234-5678."</span>, <span class="st">"Follow-up with Dr. Jane Doe."</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu">pii_pseudonymize</span><span class="op">(</span><span class="va">docs</span>, key <span class="op">=</span> <span class="va">key</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">res</span><span class="op">$</span><span class="va">text</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "&lt;&lt;PERSON_NAME_1a50556dc1&gt;&gt; called &lt;&lt;PHONE_c15f4911ef&gt;&gt;."</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2] "Follow-up with &lt;&lt;PERSON_NAME_1a50556dc1&gt;&gt;."             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "&lt;&lt;PERSON_NAME_fc9afdc090&gt;&gt; called &lt;&lt;PHONE_3e8153441e&gt;&gt;."</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2] "Follow-up with &lt;&lt;PERSON_NAME_fc9afdc090&gt;&gt;."             </span>
 <span class="r-in"><span><span class="fu"><a href="pii_reidentify.html">pii_reidentify</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">text</span>, <span class="va">res</span><span class="op">$</span><span class="va">vault</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Dr. Jane Doe called (555) 234-5678." "Follow-up with Dr. Jane Doe."       </span>
 </code></pre></div>

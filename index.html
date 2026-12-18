@@ -18,8 +18,8 @@
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><link href="extra.css" rel="stylesheet">
 <meta property="og:title" content="Verifiably Offline Local Large Language Model Workflows">
-<meta name="description" content="Provides a privacy-first workbench for running verifiably offline, containerized local large language models (Ollama, llama.cpp, and vLLM) on sensitive research data under Institutional Review Board (IRB), HIPAA, and FERPA protocols. Generates hardened Docker and Apptainer container configurations with network isolation and pinned SHA-256 image and model-weight digests, local GPU VRAM hardware sizing and runtime profiling, deterministic pre-inference personally identifiable information (PII) detection, redaction, and keyed HMAC-SHA256 reversible pseudonymization, quasi-identifier k-anonymity and l-diversity re-identification risk audits, crash-resumable schema-enforced and multi-pass consensus batch extraction into typed tibbles with structured repair retries, and tamper-evident hash-chained JSONL audit trails alongside IRB protocol narratives and compliance packets.">
-<meta property="og:description" content="Provides a privacy-first workbench for running verifiably offline, containerized local large language models (Ollama, llama.cpp, and vLLM) on sensitive research data under Institutional Review Board (IRB), HIPAA, and FERPA protocols. Generates hardened Docker and Apptainer container configurations with network isolation and pinned SHA-256 image and model-weight digests, local GPU VRAM hardware sizing and runtime profiling, deterministic pre-inference personally identifiable information (PII) detection, redaction, and keyed HMAC-SHA256 reversible pseudonymization, quasi-identifier k-anonymity and l-diversity re-identification risk audits, crash-resumable schema-enforced and multi-pass consensus batch extraction into typed tibbles with structured repair retries, and tamper-evident hash-chained JSONL audit trails alongside IRB protocol narratives and compliance packets.">
+<meta name="description" content="Provides a privacy-first workbench for running verifiably offline, containerized local large language models (Ollama, llama.cpp, and vLLM) on sensitive research text under Institutional Review Board, Health Insurance Portability and Accountability Act, and Family Educational Rights and Privacy Act protocols. Generates hardened Docker and Apptainer container configurations with network isolation, pinned 256-bit cryptographic image and model-weight digests, graphics memory sizing, and local runtime profiling. Performs deterministic pre-inference personally identifiable information detection, redaction, and cryptographically keyed reversible pseudonymization alongside quasi-identifier k-anonymity and l-diversity re-identification risk audits. Supports crash-resumable schema-enforced and multi-pass consensus batch extraction into typed data frames with structured repair retries, tamper-evident hash-chained audit logs, and Institutional Review Board protocol narratives and compliance packets.">
+<meta property="og:description" content="Provides a privacy-first workbench for running verifiably offline, containerized local large language models (Ollama, llama.cpp, and vLLM) on sensitive research text under Institutional Review Board, Health Insurance Portability and Accountability Act, and Family Educational Rights and Privacy Act protocols. Generates hardened Docker and Apptainer container configurations with network isolation, pinned 256-bit cryptographic image and model-weight digests, graphics memory sizing, and local runtime profiling. Performs deterministic pre-inference personally identifiable information detection, redaction, and cryptographically keyed reversible pseudonymization alongside quasi-identifier k-anonymity and l-diversity re-identification risk audits. Supports crash-resumable schema-enforced and multi-pass consensus batch extraction into typed data frames with structured repair retries, tamper-evident hash-chained audit logs, and Institutional Review Board protocol narratives and compliance packets.">
 <meta property="og:image" content="https://marcusharrisphd.com/airgapllm/logo.png">
 </head>
 <body>
@@ -82,7 +82,7 @@
 <blockquote>
 <p><strong>Verifiably offline, containerized local LLM workflows with PII redaction, schema-enforced batch extraction, and IRB/HIPAA audit trails in R.</strong></p>
 </blockquote>
-<p><code>airgapllm</code> is a turnkey, privacy-first R workbench enabling clinical, behavioral, educational, and medical researchers to run open-weights Large Language Models (<code>Ollama</code>, <code>llama.cpp</code>, <code>vLLM</code>) on sensitive human-subjects text—therapy notes, student writing, EMA journals, patient narratives—under strict <strong>IRB, HIPAA, and FERPA</strong> controls with zero external API leakage.</p>
+<p><code>airgapllm</code> is a turnkey, privacy-first R workbench enabling clinical, behavioral, educational, and medical researchers to run open-weights Large Language Models (<code>Ollama</code>, <code>llama.cpp</code>, <code>vLLM</code>) on sensitive human-subjects text (therapy notes, student writing, EMA journals, and patient narratives) under strict <strong>IRB, HIPAA, and FERPA</strong> controls with zero external API leakage.</p>
 <div class="section level2">
 <h2 id="core-pillars">Core Pillars<a class="anchor" aria-label="anchor" href="#core-pillars"></a>
 </h2>
@@ -142,7 +142,10 @@
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Install the development version from GitHub:</span></span>
+<code class="sourceCode R"><span><span class="co"># Install from CRAN:</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"airgapllm"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Or install the development version from GitHub:</span></span>
 <span><span class="co"># install.packages("remotes")</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"MarcusHarrisUConn/airgapllm"</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -213,9 +216,9 @@
 <strong>Website &amp; Reference:</strong> <a href="https://marcusharrisphd.com/airgapllm/" class="uri">https://marcusharrisphd.com/airgapllm/</a>
 </li>
 <li>
-<strong>Security Audits:</strong> See <a href="SECURITY.html">SECURITY.md</a> for the v0.2.0 and v0.5.0 adversarial red-team audits, SSRF/injection/symlink mitigations, zero-PII packet verification, and cryptographic vault specification.</li>
+<strong>Security Audits:</strong> See <a href="https://github.com/MarcusHarrisUConn/airgapllm/blob/main/SECURITY.md" class="external-link"><code>SECURITY.md</code></a> for the v0.2.0 and v0.5.0 adversarial red-team audits, SSRF/injection/symlink mitigations, zero-PII packet verification, and cryptographic vault specification.</li>
 <li>
-<strong>Architecture:</strong> See <a href="ARCHITECTURE.html">ARCHITECTURE.md</a> for the formal threat &amp; privacy model, container hardening specification, and cryptographic audit log schema.</li>
+<strong>Architecture:</strong> See <a href="https://github.com/MarcusHarrisUConn/airgapllm/blob/main/ARCHITECTURE.md" class="external-link"><code>ARCHITECTURE.md</code></a> for the formal threat &amp; privacy model, container hardening specification, and cryptographic audit log schema.</li>
 <li>
 <strong>Vignettes:</strong>
 <ul>

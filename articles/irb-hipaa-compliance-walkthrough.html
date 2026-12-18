@@ -132,7 +132,7 @@ dataset.</p>
 <p>Before starting any extraction job, run
 <code><a href="../reference/pii_audit_dataframe.html">pii_audit_dataframe()</a></code> to inspect entity density, trigger
 HIPAA Safe Harbor alerts, detect Unicode obfuscators, and inspect
-strictly redacted preview snippets—with <strong>zero raw PII</strong>
+strictly redacted preview snippets, with <strong>zero raw PII</strong>
 printed or stored in the audit object:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dry_run</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pii_audit_dataframe.html">pii_audit_dataframe</a></span><span class="op">(</span></span>
@@ -221,7 +221,7 @@ HMAC-SHA256</strong> and isolates mappings in a separate
 <code>airgapllm_vault_v2</code> file (<code>AES-256-CBC</code> +
 constant-time Encrypt-then-MAC <code>HMAC-SHA256</code>,
 <code>0600</code> owner-only permissions).</p>
-<p>Periodically—or when lab personnel rotate off a protocol—rotate the
+<p>Periodically, or when lab personnel rotate off a protocol, rotate the
 vault’s at-rest encryption key atomically with
 <code><a href="../reference/pii_vault_rotate_key.html">pii_vault_rotate_key()</a></code> while keeping historical pseudonym
 tokens seamlessly re-identifiable:</p>
@@ -239,8 +239,8 @@ tokens seamlessly re-identifiable:</p>
 <span><span class="op">)</span></span>
 <span><span class="va">pse</span><span class="op">$</span><span class="va">vault</span></span>
 <span><span class="co">#&gt; &lt;airgap_pii_vault&gt; (sensitive mappings hidden)</span></span>
-<span><span class="co">#&gt;   Vault ID:        vault_20261128T203820Z_9bb0ef64</span></span>
-<span><span class="co">#&gt;   Key fingerprint: a839029528a8a0c0</span></span>
+<span><span class="co">#&gt;   Vault ID:        vault_20261218T163703Z_c9c386ce</span></span>
+<span><span class="co">#&gt;   Key fingerprint: b422b1e215bc18fa</span></span>
 <span><span class="co">#&gt;   Stored tokens:   12</span></span>
 <span><span class="co">#&gt;   By entity type:  age_over_89=2, date=2, email=1, mrn_id=1, person_name=2, phone=1, ssn=1, street_address=1, zip_code=1</span></span>
 <span></span>
@@ -249,13 +249,13 @@ tokens seamlessly re-identifiable:</p>
 <span><span class="va">rot</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pii_vault_rotate_key.html">pii_vault_rotate_key</a></span><span class="op">(</span><span class="va">vault_path</span>, old_key <span class="op">=</span> <span class="va">key_wave1</span>, new_key <span class="op">=</span> <span class="va">key_wave2</span><span class="op">)</span></span>
 <span><span class="va">rot</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"vault_id"</span>, <span class="st">"old_key_fingerprint"</span>, <span class="st">"new_key_fingerprint"</span>, <span class="st">"n_tokens"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt; $vault_id</span></span>
-<span><span class="co">#&gt; [1] "vault_20261128T203820Z_9bb0ef64"</span></span>
+<span><span class="co">#&gt; [1] "vault_20261218T163703Z_c9c386ce"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $old_key_fingerprint</span></span>
-<span><span class="co">#&gt; [1] "a839029528a8a0c0"</span></span>
+<span><span class="co">#&gt; [1] "b422b1e215bc18fa"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $new_key_fingerprint</span></span>
-<span><span class="co">#&gt; [1] "c89e9b339825acb1"</span></span>
+<span><span class="co">#&gt; [1] "9f6041641fc5b596"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $n_tokens</span></span>
 <span><span class="co">#&gt; [1] 12</span></span>
@@ -326,16 +326,16 @@ memorized PII is scrubbed before hitting disk or returning to R:</p>
 <span><span class="fu"><a href="../reference/audit_log_verify.html">audit_log_verify</a></span><span class="op">(</span><span class="va">audit_path</span><span class="op">)</span></span>
 <span><span class="co">#&gt; &lt;airgap_audit_verification&gt; [VALID]</span></span>
 <span><span class="co">#&gt;   Entries verified: 1</span></span>
-<span><span class="co">#&gt;   Chain head hash:  sha256:92ef1ab0515244e50b9b02cb574fc1907e9de456b26828d06ac57069d26243aa</span></span></code></pre></div>
+<span><span class="co">#&gt;   Chain head hash:  sha256:836c10de10abd4657121d399f9a4fbec8eced92ea3d81f1d0d26daba7e7d63d1</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="step-5-export-a-self-contained-sha-256-sealed-irb-compliance-packet">Step 5: Export a Self-Contained, SHA-256-Sealed IRB Compliance
 Packet<a class="anchor" aria-label="anchor" href="#step-5-export-a-self-contained-sha-256-sealed-irb-compliance-packet"></a>
 </h2>
-<p>Finally, bundle every compliance artifact—the verified hash-chained
+<p>Finally, bundle every compliance artifact (the verified hash-chained
 audit log, pre-flight isolation attestation, hardened
 Docker/Compose/Apptainer container configs, Markdown and Quarto IRB
-narratives, and a SHA-256 <code>packet_manifest.json</code> —into one
+narratives, and a SHA-256 <code>packet_manifest.json</code>) into one
 self-contained, zero-PII review directory via
 <code><a href="../reference/export_irb_compliance_packet.html">export_irb_compliance_packet()</a></code>:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
@@ -353,21 +353,21 @@ self-contained, zero-PII review directory via
 <span></span>
 <span><span class="va">pkt</span></span>
 <span><span class="co">#&gt; &lt;airgap_compliance_packet&gt; [AUDIT: VERIFIED]</span></span>
-<span><span class="co">#&gt;   Directory:     /tmp/RtmpeN6tqG/airgap_irb_walkthrough_1d842f9a33c6/irb_submission_packet</span></span>
+<span><span class="co">#&gt;   Directory:     /tmp/RtmpjTcs6K/airgap_irb_walkthrough_1dcd3ce4b372/irb_submission_packet</span></span>
 <span><span class="co">#&gt;   Artifacts:     7 file(s) + packet_manifest.json</span></span>
-<span><span class="co">#&gt;   Audit head:    sha256:92ef1ab0515244e50b9b02cb574fc1907e9de456b26828d06ac57069d26243aa</span></span>
-<span><span class="co">#&gt;   Packet digest: sha256:d3c4403d8dc6d6f9d1d3982953f25ad6f8ac46e769ee761f129b2cf1fc8dfe14</span></span>
+<span><span class="co">#&gt;   Audit head:    sha256:836c10de10abd4657121d399f9a4fbec8eced92ea3d81f1d0d26daba7e7d63d1</span></span>
+<span><span class="co">#&gt;   Packet digest: sha256:187d1b2d7e476e5e43042db618d18b8d4033aaa11b259bf77da8333ad80481f5</span></span>
 <span><span class="va">pkt</span><span class="op">$</span><span class="va">files</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 7 × 3</span></span></span>
 <span><span class="co">#&gt;   file                       size_bytes sha256                                  </span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                   </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> audit_log.jsonl                  <span style="text-decoration: underline;">1</span>517 sha256:fcbac721e444d2bd026ebe3bda8d780f…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> audit_log.jsonl                  <span style="text-decoration: underline;">1</span>517 sha256:c64122b11d7cca0bc3f0c313a8e930c5…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> container_apptainer.def          <span style="text-decoration: underline;">1</span>040 sha256:14ccd8d399a7fb33b1999f5f5fba1878…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> container_docker_run.sh           637 sha256:fd9834de6054977e6724383d0426147e…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> docker-compose.yml                945 sha256:be0efcaa74406a2d25b3895b9d2e9f0e…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> irb_protocol_narrative.md        <span style="text-decoration: underline;">5</span>121 sha256:d8a19635bbaedbffefa0ffd18301484e…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> irb_protocol_narrative.qmd       <span style="text-decoration: underline;">5</span>268 sha256:e6c8c2c597e5a91d7bc113d0aef96478…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> preflight_attestation.json       <span style="text-decoration: underline;">2</span>327 sha256:c9a3157d0be62da5f08d6c08443b5706…</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> irb_protocol_narrative.md        <span style="text-decoration: underline;">5</span>121 sha256:f20bd7566340e42cfb6235d193ac2e04…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> irb_protocol_narrative.qmd       <span style="text-decoration: underline;">5</span>268 sha256:90f662dd7d0b368b1531906cf5844c4d…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> preflight_attestation.json       <span style="text-decoration: underline;">2</span>327 sha256:3a3e5984eab7c77e9848eff443b01449…</span></span></code></pre></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

@@ -7,8 +7,8 @@
 `airgapllm` is a turnkey, privacy-first R workbench enabling clinical,
 behavioral, educational, and medical researchers to run open-weights
 Large Language Models (`Ollama`, `llama.cpp`, `vLLM`) on sensitive
-human-subjects text—therapy notes, student writing, EMA journals,
-patient narratives—under strict **IRB, HIPAA, and FERPA** controls with
+human-subjects text (therapy notes, student writing, EMA journals, and
+patient narratives) under strict **IRB, HIPAA, and FERPA** controls with
 zero external API leakage.
 
 ## Core Pillars
@@ -136,7 +136,10 @@ zero external API leakage.
 
 ``` r
 
-# Install the development version from GitHub:
+# Install from CRAN:
+install.packages("airgapllm")
+
+# Or install the development version from GitHub:
 # install.packages("remotes")
 remotes::install_github("MarcusHarrisUConn/airgapllm")
 ```
@@ -205,12 +208,12 @@ export_irb_compliance_packet(
 
 - **Website & Reference:** <https://marcusharrisphd.com/airgapllm/>
 - **Security Audits:** See
-  [SECURITY.md](https://marcusharrisphd.com/airgapllm/SECURITY.md) for
-  the v0.2.0 and v0.5.0 adversarial red-team audits,
+  [`SECURITY.md`](https://github.com/MarcusHarrisUConn/airgapllm/blob/main/SECURITY.md)
+  for the v0.2.0 and v0.5.0 adversarial red-team audits,
   SSRF/injection/symlink mitigations, zero-PII packet verification, and
   cryptographic vault specification.
 - **Architecture:** See
-  [ARCHITECTURE.md](https://marcusharrisphd.com/airgapllm/ARCHITECTURE.md)
+  [`ARCHITECTURE.md`](https://github.com/MarcusHarrisUConn/airgapllm/blob/main/ARCHITECTURE.md)
   for the formal threat & privacy model, container hardening
   specification, and cryptographic audit log schema.
 - **Vignettes:**

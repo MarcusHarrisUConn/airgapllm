@@ -5,6 +5,7 @@ Allowlists
 Apptainer
 Benchmarker
 Benchmarking
+CDN
 CFR
 CLI
 CMD
@@ -73,6 +74,8 @@ VRAM
 Verifiably
 Walkthrough
 Walltime
+Wasserstein
+XSS
 ZIPs
 airgap
 allowlist
@@ -125,6 +128,7 @@ pseudonymize
 pseudonymized
 quantizations
 quantized
+recurse
 regexes
 reparse
 resumable

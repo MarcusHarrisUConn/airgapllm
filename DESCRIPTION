@@ -1,6 +1,6 @@
 Package: airgapllm
 Title: Verifiably Offline Local Large Language Model Workflows
-Version: 0.6.0
+Version: 0.7.0
 Authors@R: 
     person("Marcus", "Harris", , "marcus.harris.uconn@gmail.com", role = c("aut", "cre", "cph"))
 Description: Provides a privacy-first workbench for running verifiably offline,
@@ -11,13 +11,15 @@ Description: Provides a privacy-first workbench for running verifiably offline,
     and 'Apptainer' container configurations with network isolation, pinned
     256-bit cryptographic image and model-weight digests, graphics memory
     sizing, and local runtime profiling. Performs deterministic pre-inference
-    personally identifiable information detection, redaction, and
-    cryptographically keyed reversible pseudonymization alongside
-    quasi-identifier k-anonymity and l-diversity re-identification risk audits.
-    Supports crash-resumable schema-enforced and multi-pass consensus batch
-    extraction into typed data frames with structured repair retries,
-    tamper-evident hash-chained audit logs, and Institutional Review Board
-    protocol narratives and compliance packets.
+    personally identifiable information detection, redaction, visual span-level
+    redaction diffs, and cryptographically keyed reversible pseudonymization
+    alongside quasi-identifier k-anonymity, l-diversity, and t-closeness
+    re-identification risk audits, hardened local corpus ingestion, and
+    self-contained offline compliance reports. Supports crash-resumable
+    schema-enforced and multi-pass consensus batch extraction into typed data
+    frames with structured repair retries, tamper-evident hash-chained audit
+    logs, Institutional Review Board protocol narratives and compliance
+    packets, and an optional interactive 'Shiny' privacy studio.
 License: MIT + file LICENSE
 URL: https://marcusharrisphd.com/airgapllm/, https://github.com/MarcusHarrisUConn/airgapllm
 BugReports: https://github.com/MarcusHarrisUConn/airgapllm/issues
@@ -34,8 +36,10 @@ Imports:
     utils,
     yaml
 Suggests: 
+    bslib,
     knitr,
     rmarkdown,
+    shiny,
     testthat (>= 3.0.0),
     withr
 VignetteBuilder: knitr

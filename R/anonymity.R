@@ -489,3 +489,283 @@ print.airgap_k_anonymized <- function(x, ...) {
       "\n", sep = "")
   invisible(x)
 }
+
+#' Compute exact range-normalized 1-Wasserstein Earth Mover's Distance on 1D numeric support
+#' @noRd
+emd_numeric_1d <- function(cls_vals, global_u, global_cdf, global_range) {
+  m <- length(global_u)
+  if (m <= 1L || !is.finite(global_range) || global_range <= 0) {
+    return(0)
+  }
+  if (length(cls_vals) == 0L) {
+    return(1)
+  }
+  cls_counts <- tabulate(match(cls_vals, global_u), nbins = m)
+  cls_cdf <- cumsum(cls_counts) / length(cls_vals)
+  emd <- sum(abs(cls_cdf[-m] - global_cdf[-m]) * diff(global_u)) / global_range
+  min(1, max(0, emd))
+}
+
+#' Compute exact Total Variation Distance (equal-ground-distance EMD) for categorical attributes
+#' @noRd
+tvd_categorical <- function(cls_vals, global_levels, global_probs) {
+  k <- length(global_levels)
+  if (k <= 1L) {
+    return(if (length(cls_vals) == 0L) 1 else 0)
+  }
+  if (length(cls_vals) == 0L) {
+    return(1)
+  }
+  cls_counts <- tabulate(match(cls_vals, global_levels), nbins = k)
+  cls_probs <- cls_counts / length(cls_vals)
+  tvd <- 0.5 * sum(abs(cls_probs - global_probs))
+  min(1, max(0, tvd))
+}
+
+#' Assess t-Closeness Distributional Privacy Risk (Earth Mover's Distance)
+#'
+#' Completes the classical $k$-anonymity / $l$-diversity / $t$-closeness
+#' privacy triad by measuring the distributional distance between a sensitive
+#' outcome attribute inside each quasi-identifier equivalence class and the
+#' global cohort distribution. Uses exact range-normalized 1-Wasserstein Earth
+#' Mover's Distance for numeric/integer sensitive attributes and exact Total
+#' Variation Distance (`0.5 * sum(|P - Q|)`) for categorical/logical sensitive
+#' attributes. Equivalence class diagnostics use opaque integer class IDs and
+#' summary statistics only, never exposing raw participant values.
+#'
+#' @param data A data frame or tibble to audit.
+#' @param quasi_identifiers Character vector of one or more quasi-identifier
+#'   column names in `data`.
+#' @param sensitive_col Character scalar name of the sensitive attribute column
+#'   in `data` (must not overlap with `quasi_identifiers`).
+#' @param t_threshold Finite numeric scalar maximum allowable Earth Mover's
+#'   Distance in `(0, 1]` (default `0.2`).
+#' @param include_na Logical scalar; if `TRUE` (default), `NA` values in
+#'   `quasi_identifiers` form their own equivalence category. If `FALSE`, rows
+#'   with `NA` in any quasi-identifier are excluded from grouping and
+#'   conservatively flagged as violating (fail-closed).
+#'
+#' @return An S3 object of class `"airgap_t_closeness"` containing:
+#'   - `n_rows`, `n_rows_evaluated`, `n_rows_excluded_na`, `n_classes`
+#'   - `quasi_identifiers`, `sensitive_col`, `sensitive_type`, `metric`
+#'   - `t_threshold`, `max_distance`, `mean_distance`, `median_distance`
+#'   - `n_violating_classes`, `n_violating_rows`, `pct_violating_rows`,
+#'     `violating_classes`
+#'   - `passed` (logical scalar)
+#'   - `equivalence_classes`: privacy-safe tibble with `class_id`,
+#'     `class_size`, `n_sensitive_non_na`, `distance`, and `violates`
+#'   - `row_distance`, `row_violates`, and `assessed_at`
+#'
+#' @export
+#' @examples
+#' df <- tibble::tibble(
+#'   site = c(rep("North", 6), rep("South", 6)),
+#'   age_band = c(rep("30-39", 6), rep("50-59", 6)),
+#'   phq9 = c(4, 6, 8, 10, 12, 14, 5, 7, 9, 11, 13, 15)
+#' )
+#' assess_t_closeness(df, quasi_identifiers = c("site", "age_band"),
+#'                    sensitive_col = "phq9", t_threshold = 0.2)
+assess_t_closeness <- function(
+  data,
+  quasi_identifiers,
+  sensitive_col,
+  t_threshold = 0.2,
+  include_na = TRUE
+) {
+  if (!is.data.frame(data)) {
+    cli::cli_abort("{.arg data} must be a data frame or tibble.", class = "airgap_validation_error")
+  }
+  if (!is.character(quasi_identifiers) || length(quasi_identifiers) == 0L ||
+      any(is.na(quasi_identifiers)) || any(!nzchar(trimws(quasi_identifiers)))) {
+    cli::cli_abort("{.arg quasi_identifiers} must be a non-empty character vector of column names.", class = "airgap_validation_error")
+  }
+  quasi_identifiers <- unique(quasi_identifiers)
+  missing_q <- setdiff(quasi_identifiers, names(data))
+  if (length(missing_q) > 0L) {
+    cli::cli_abort(
+      "Quasi-identifier column(s) not found in {.arg data}: {paste(missing_q, collapse = ', ')}.",
+      class = "airgap_validation_error"
+    )
+  }
+
+  assert_scalar_string(sensitive_col, "sensitive_col")
+  if (!sensitive_col %in% names(data)) {
+    cli::cli_abort("Column {.val {sensitive_col}} not found in {.arg data}.", class = "airgap_validation_error")
+  }
+  if (sensitive_col %in% quasi_identifiers) {
+    cli::cli_abort("{.arg sensitive_col} must not overlap with {.arg quasi_identifiers}.", class = "airgap_validation_error")
+  }
+
+  if (!is.numeric(t_threshold) || is.logical(t_threshold) || length(t_threshold) != 1L ||
+      is.na(t_threshold) || !is.finite(t_threshold) || t_threshold <= 0 || t_threshold > 1) {
+    cli::cli_abort("{.arg t_threshold} must be a finite number in (0, 1].", class = "airgap_validation_error")
+  }
+  t_threshold <- as.numeric(t_threshold)
+  assert_scalar_logical(include_na, "include_na")
+
+  sens_col_vec <- data[[sensitive_col]]
+  is_num <- is.numeric(sens_col_vec) && !inherits(sens_col_vec, c("Date", "POSIXt"))
+  if (is_num) {
+    non_na_num <- sens_col_vec[!is.na(sens_col_vec)]
+    if (any(!is.finite(non_na_num))) {
+      cli::cli_abort(
+        "Numeric {.arg sensitive_col} {.val {sensitive_col}} contains non-finite values (`Inf`/`-Inf`/`NaN`).",
+        class = "airgap_validation_error"
+      )
+    }
+  }
+  sens_type <- if (is_num) "numeric" else "categorical"
+  metric_name <- if (is_num) "normalized_1_wasserstein" else "total_variation"
+
+  n_total <- nrow(data)
+  eq <- build_equivalence_keys(data, quasi_identifiers, include_na = include_na)
+  eval_idx <- which(!eq$excluded)
+  n_eval <- length(eval_idx)
+  n_excl <- as.integer(n_total - n_eval)
+
+  if (n_eval == 0L) {
+    empty_tbl <- tibble::tibble(
+      class_id = integer(),
+      class_size = integer(),
+      n_sensitive_non_na = integer(),
+      distance = numeric(),
+      violates = logical()
+    )
+    all_excl_fail <- n_total > 0L
+    return(structure(
+      list(
+        n_rows = as.integer(n_total),
+        n_rows_evaluated = 0L,
+        n_rows_excluded_na = n_excl,
+        n_classes = 0L,
+        quasi_identifiers = quasi_identifiers,
+        sensitive_col = sensitive_col,
+        sensitive_type = sens_type,
+        metric = metric_name,
+        t_threshold = t_threshold,
+        max_distance = if (all_excl_fail) 1 else 0,
+        mean_distance = if (all_excl_fail) 1 else 0,
+        median_distance = if (all_excl_fail) 1 else 0,
+        n_violating_classes = 0L,
+        n_violating_rows = if (all_excl_fail) as.integer(n_total) else 0L,
+        pct_violating_rows = if (all_excl_fail) 100 else 0,
+        violating_classes = integer(),
+        passed = !all_excl_fail,
+        equivalence_classes = empty_tbl,
+        row_distance = rep(if (all_excl_fail) 1 else NA_real_, n_total),
+        row_violates = rep(all_excl_fail, n_total),
+        assessed_at = utc_timestamp()
+      ),
+      class = "airgap_t_closeness"
+    ))
+  }
+
+  eval_keys <- eq$keys[eval_idx]
+  uniq_keys <- unique(eval_keys)
+  n_cls <- length(uniq_keys)
+  cls_idx <- match(eval_keys, uniq_keys)
+  cls_sizes <- tabulate(cls_idx, nbins = n_cls)
+
+  sens_eval <- sens_col_vec[eval_idx]
+  non_na_mask <- !is.na(sens_eval)
+  global_non_na <- sens_eval[non_na_mask]
+
+  cls_dist <- numeric(n_cls)
+  cls_non_na_n <- integer(n_cls)
+
+  if (length(global_non_na) == 0L) {
+    cls_dist[] <- 0
+    cls_non_na_n[] <- 0L
+  } else if (is_num) {
+    g_num <- as.numeric(global_non_na)
+    g_u <- sort(unique(g_num))
+    g_range <- g_u[length(g_u)] - g_u[1L]
+    g_counts <- tabulate(match(g_num, g_u), nbins = length(g_u))
+    g_cdf <- cumsum(g_counts) / length(g_num)
+
+    for (cid in seq_len(n_cls)) {
+      vals <- as.numeric(sens_eval[cls_idx == cid])
+      vals <- vals[!is.na(vals)]
+      cls_non_na_n[cid] <- as.integer(length(vals))
+      cls_dist[cid] <- emd_numeric_1d(vals, g_u, g_cdf, g_range)
+    }
+  } else {
+    g_chr <- as.character(global_non_na)
+    g_levels <- sort(unique(g_chr))
+    g_counts <- tabulate(match(g_chr, g_levels), nbins = length(g_levels))
+    g_probs <- g_counts / length(g_chr)
+
+    for (cid in seq_len(n_cls)) {
+      vals <- sens_eval[cls_idx == cid]
+      vals <- as.character(vals[!is.na(vals)])
+      cls_non_na_n[cid] <- as.integer(length(vals))
+      cls_dist[cid] <- tvd_categorical(vals, g_levels, g_probs)
+    }
+  }
+
+  cls_viol <- cls_dist > (t_threshold + 1e-12)
+
+  # Order classes by descending distance (most risky first), tie-breaking by class size
+  ord_cls <- order(-cls_dist, cls_sizes, seq_len(n_cls))
+  eq_tbl <- tibble::tibble(
+    class_id = seq_len(n_cls),
+    class_size = as.integer(cls_sizes[ord_cls]),
+    n_sensitive_non_na = as.integer(cls_non_na_n[ord_cls]),
+    distance = round(cls_dist[ord_cls], 6),
+    violates = as.logical(cls_viol[ord_cls])
+  )
+
+  row_dist_all <- rep(NA_real_, n_total)
+  row_dist_all[eval_idx] <- round(cls_dist[cls_idx], 6)
+
+  row_viol_all <- rep(FALSE, n_total)
+  row_viol_all[eval_idx] <- cls_viol[cls_idx]
+  if (n_excl > 0L) {
+    row_viol_all[eq$excluded] <- TRUE
+  }
+
+  viol_cls_ids <- eq_tbl$class_id[eq_tbl$violates]
+  n_viol_rows_eval <- sum(cls_viol[cls_idx])
+
+  structure(
+    list(
+      n_rows = as.integer(n_total),
+      n_rows_evaluated = as.integer(n_eval),
+      n_rows_excluded_na = n_excl,
+      n_classes = as.integer(n_cls),
+      quasi_identifiers = quasi_identifiers,
+      sensitive_col = sensitive_col,
+      sensitive_type = sens_type,
+      metric = metric_name,
+      t_threshold = t_threshold,
+      max_distance = round(max(cls_dist), 6),
+      mean_distance = round(mean(cls_dist), 6),
+      median_distance = round(stats::median(cls_dist), 6),
+      n_violating_classes = as.integer(sum(cls_viol)),
+      n_violating_rows = as.integer(n_viol_rows_eval),
+      pct_violating_rows = round(100 * n_viol_rows_eval / n_eval, 2),
+      violating_classes = as.integer(viol_cls_ids),
+      passed = (sum(cls_viol) == 0L) && (n_excl == 0L),
+      equivalence_classes = eq_tbl,
+      row_distance = row_dist_all,
+      row_violates = row_viol_all,
+      assessed_at = utc_timestamp()
+    ),
+    class = "airgap_t_closeness"
+  )
+}
+
+#' @export
+print.airgap_t_closeness <- function(x, ...) {
+  tag <- if (isTRUE(x$passed)) "PASS" else "FAIL"
+  cat("<airgap_t_closeness> [t-closeness (t<=", x$t_threshold, "): ", tag, "]\n", sep = "")
+  cat("  Quasi-identifiers:   ", paste(x$quasi_identifiers, collapse = ", "), "\n", sep = "")
+  cat("  Sensitive column:    ", x$sensitive_col, " (", x$sensitive_type, "; ", x$metric, ")\n", sep = "")
+  cat("  Rows evaluated:      ", x$n_rows_evaluated, " / ", x$n_rows,
+      " across ", x$n_classes, " equivalence class(es)\n", sep = "")
+  cat("  EMD (max / med / mn):", sprintf(" %.4f / %.4f / %.4f\n",
+      x$max_distance, x$median_distance, x$mean_distance), sep = "")
+  cat("  Violating classes:   ", x$n_violating_classes, " (", x$n_violating_rows,
+      " rows, ", x$pct_violating_rows, "%)\n", sep = "")
+  invisible(x)
+}

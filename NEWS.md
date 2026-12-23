@@ -1,3 +1,17 @@
+# airgapllm 0.7.0
+
+## Feature-Complete Release: t-Closeness Triad, Visual Diffs, Offline HTML Reports, Local Corpus Ingestion & Interactive Privacy Studio
+
+* **t-Closeness Privacy Triad Completion (`R/anonymity.R`)**:
+  - Added `assess_t_closeness()` computing exact Earth Mover's Distance (range-normalized 1-Wasserstein distance for numeric/integer sensitive attributes and Total Variation Distance `0.5 * sum(|P - Q|)` for categorical sensitive attributes) between every quasi-identifier equivalence class and the global cohort distribution, returning opaque class-level distances, `max_distance`, `violating_classes`, `passed` status, and a zero-raw-PHI `print()` method.
+* **Visual Redaction Diffs, Zero-CDN HTML Privacy Reports & Hardened Local Corpus Ingestion (`R/privacy_html.R`, `R/corpus.R`)**:
+  - Added `pii_redaction_diff()` producing structured span-level original-vs-redacted diffs with strictly HTML-escaped highlighted markup (immune to XSS payloads such as `<script>` tags) under both `"redact"` and `"pseudonymize"` policies.
+  - Added `render_privacy_report_html()` generating self-contained, zero-external-CDN HTML5 privacy and compliance reports summarizing entity counts, $k$-anonymity / $l$-diversity / $t$-closeness gates, SHA-256 hash-chain audit verification status, and strictly redacted previews with zero raw PHI.
+  - Added `read_local_corpus()` safely ingesting local `.txt`, `.csv`, `.tsv`, and `.jsonl` files or directories into UTF-8-normalized tibbles with symlink-escape rejection, per-file size caps (`max_file_mb`), NUL-byte rejection, and SHA-256 source file provenance metadata.
+* **Interactive `bslib` / `shiny` Air-Gap Privacy & IRB Studio (`R/shiny_app.R`, `inst/shiny/app/app.R`)**:
+  - Added `airgapllm_app()` and non-blocking `run_airgapllm_app(launch = FALSE)` guarded by optional `Suggests:` packages (`shiny`, `bslib`).
+  - Features a Mint / Emerald / Deep-Cyan `zephyr` theme with Light/Dark mode toggle across 4 interactive tabs: Live PII Scanner & Redactor (pre-loaded with `synthetic_notes`), k-Anonymity / l-Diversity / t-Closeness Cohort Auditor, Local GPU VRAM & Container Builder, and Offline Extraction / Hash-Chain Audit / Report Export.
+
 # airgapllm 0.6.0
 
 ## Flagship Ecosystem Polish & Automated Live PDF Publishing

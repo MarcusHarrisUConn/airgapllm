@@ -34,7 +34,7 @@ assessment (EMA) journals, patient narratives, and student essays) governed by
 Institutional Review Board (IRB), HIPAA, or FERPA protocols that strictly
 prohibit transmitting participant text to external cloud LLM APIs.
 
-**`airgapllm`** (v0.6.0) provides an auditable, privacy-first R workbench for
+**`airgapllm`** (v0.7.0) provides an auditable, privacy-first R workbench for
 **verifiably offline local LLM inference** across `Ollama`, `llama.cpp`, and
 `vLLM`. Every stage enforces defense-in-depth:
 
@@ -202,7 +202,7 @@ cons <- airgap_extract_consensus(
 )
 consensus_diagnostics(cons)
 
-# 3. Quasi-identifier k-anonymity & l-diversity export gate
+# 3. Full Privacy Triad: k-anonymity, l-diversity & t-closeness export gate
 export_tbl <- tibble::tibble(
   site = c(rep("North", 6), rep("South", 2), rep("West", 5)),
   wave = c(rep(1L, 6), rep(2L, 2), rep(1L, 5)),
@@ -210,7 +210,18 @@ export_tbl <- tibble::tibble(
 )
 apply_k_anonymity(export_tbl, c("site", "wave"), k_min = 5L,
                   strategy = "mask_rare", sensitive_col = "tier", l_min = 2L)
+assess_t_closeness(export_tbl, quasi_identifiers = c("site", "wave"),
+                   sensitive_col = "tier", t_threshold = 0.25)
+
+# 4. Visual span diff & zero-CDN standalone HTML compliance report
+diff_demo <- pii_redaction_diff(synthetic_notes$note_text[1L])
+diff_demo
+html_out <- render_privacy_report_html(diff_demo)
+nchar(html_out)
 ```
+
+Launch the interactive `bslib`/`shiny` studio locally (requires optional
+`shiny` and `bslib` packages) with `run_airgapllm_app()`.
 
 # Pre-Submission IRB Operational Checklist
 

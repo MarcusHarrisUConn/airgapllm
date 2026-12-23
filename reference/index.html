@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">airgapllm</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -123,9 +123,9 @@
         </dt>
         <dd>Benchmark Throughput, Latency Quantiles, and Retry Rate on a Local Runtime</dd>
       </dl></div><div class="section level2">
-      <h2 id="pre-inference-privacy-pii-k-anonymity-risk-engine">Pre-Inference Privacy, PII &amp; k-Anonymity Risk Engine<a class="anchor" aria-label="anchor" href="#pre-inference-privacy-pii-k-anonymity-risk-engine"></a></h2>
+      <h2 id="pre-inference-privacy-pii-privacy-triad-risk-engine">Pre-Inference Privacy, PII &amp; Privacy Triad Risk Engine<a class="anchor" aria-label="anchor" href="#pre-inference-privacy-pii-privacy-triad-risk-engine"></a></h2>
 
-      <div class="section-desc"><p>Deterministic pure-R PII detection, HIPAA Safe Harbor rules (ages &gt; 89 &amp; restricted ZIP3), zero-PII pre-run audits, and quasi-identifier k-anonymity / l-diversity export controls.</p></div>
+      <div class="section-desc"><p>Deterministic pure-R PII detection, HIPAA Safe Harbor rules (ages &gt; 89 &amp; restricted ZIP3), XSS-safe span diffs, zero-PII pre-run audits, and quasi-identifier k-anonymity / l-diversity / t-closeness export controls.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -169,6 +169,13 @@
 
         <dt>
 
+          <code><a href="pii_redaction_diff.html">pii_redaction_diff()</a></code>
+
+        </dt>
+        <dd>Build Visual Span-Level PII Redaction Diff with HTML-Escaped Highlights</dd>
+
+        <dt>
+
           <code><a href="pii_privacy_report.html">pii_privacy_report()</a></code>
 
         </dt>
@@ -194,6 +201,13 @@
 
         </dt>
         <dd>Enforce k-Anonymity (and Optional l-Diversity) on a Research Table</dd>
+
+        <dt>
+
+          <code><a href="assess_t_closeness.html">assess_t_closeness()</a></code>
+
+        </dt>
+        <dd>Assess t-Closeness Distributional Privacy Risk (Earth Mover's Distance)</dd>
       </dl></div><div class="section level2">
       <h2 id="keyed-pseudonymization-encrypted-vaults">Keyed Pseudonymization &amp; Encrypted Vaults<a class="anchor" aria-label="anchor" href="#keyed-pseudonymization-encrypted-vaults"></a></h2>
 
@@ -246,9 +260,9 @@
         </dt>
         <dd>Atomically Rotate the Master Encryption Key of a PII Vault</dd>
       </dl></div><div class="section level2">
-      <h2 id="resumable-schema-enforced-consensus-batch-extraction">Resumable Schema-Enforced &amp; Consensus Batch Extraction<a class="anchor" aria-label="anchor" href="#resumable-schema-enforced-consensus-batch-extraction"></a></h2>
+      <h2 id="corpus-ingestion-resumable-extraction-consensus">Corpus Ingestion, Resumable Extraction &amp; Consensus<a class="anchor" aria-label="anchor" href="#corpus-ingestion-resumable-extraction-consensus"></a></h2>
 
-      <div class="section-desc"><p>Long-transcript chunking, strict typed schemas, automated structured repair retries, atomic JSONL crash-resumable batch extraction, and multi-pass self-consistency consensus coding.</p></div>
+      <div class="section-desc"><p>Hardened local corpus ingestion, long-transcript chunking, strict typed schemas, automated structured repair retries, atomic JSONL crash-resumable batch extraction, and multi-pass self-consistency consensus coding.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -256,6 +270,13 @@
 
 
       <dl><dt>
+
+          <code><a href="read_local_corpus.html">read_local_corpus()</a></code>
+
+        </dt>
+        <dd>Safely Ingest a Local Clinical or Research Text Corpus</dd>
+
+        <dt>
 
           <code><a href="chunk_clinical_texts.html">chunk_clinical_texts()</a></code>
 
@@ -355,9 +376,9 @@
         </dt>
         <dd>Configure a Deterministic Offline Mock Runtime</dd>
       </dl></div><div class="section level2">
-      <h2 id="immutable-audit-trail-irb-compliance-documentation">Immutable Audit Trail &amp; IRB Compliance Documentation<a class="anchor" aria-label="anchor" href="#immutable-audit-trail-irb-compliance-documentation"></a></h2>
+      <h2 id="immutable-audit-trail-html-reports-interactive-studio">Immutable Audit Trail, HTML Reports &amp; Interactive Studio<a class="anchor" aria-label="anchor" href="#immutable-audit-trail-html-reports-interactive-studio"></a></h2>
 
-      <div class="section-desc"><p>Tamper-evident SHA-256 hash-chained JSONL logs, IRB/HIPAA/FERPA narrative generation, and sealed compliance packets.</p></div>
+      <div class="section-desc"><p>Tamper-evident SHA-256 hash-chained JSONL logs, IRB/HIPAA/FERPA narrative generation, sealed compliance packets, standalone offline HTML privacy reports, and the interactive Shiny Privacy &amp; IRB Studio.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -398,6 +419,27 @@
 
         </dt>
         <dd>Export a Self-Contained, Strictly PII-Free IRB / HIPAA Compliance Packet</dd>
+
+        <dt>
+
+          <code><a href="render_privacy_report_html.html">render_privacy_report_html()</a></code>
+
+        </dt>
+        <dd>Render a Self-Contained Zero-CDN HTML Privacy &amp; Compliance Audit Report</dd>
+
+        <dt>
+
+          <code><a href="airgapllm_app.html">airgapllm_app()</a></code>
+
+        </dt>
+        <dd>Build the Interactive Air-Gap Privacy &amp; IRB Studio Shiny Application</dd>
+
+        <dt>
+
+          <code><a href="run_airgapllm_app.html">run_airgapllm_app()</a></code>
+
+        </dt>
+        <dd>Launch the Interactive Air-Gap Privacy &amp; IRB Studio</dd>
       </dl></div><div class="section level2">
       <h2 id="datasets-package-overview">Datasets &amp; Package Overview<a class="anchor" aria-label="anchor" href="#datasets-package-overview"></a></h2>
 

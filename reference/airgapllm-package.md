@@ -21,13 +21,14 @@ FERPA protocols.
   and
   [`benchmark_local_runtime()`](https://marcusharrisphd.com/airgapllm/reference/benchmark_local_runtime.md).
 
-- Pre-Inference Privacy, PII & k-Anonymity Engine:
+- Pre-Inference Privacy, PII & Privacy Triad Engine:
 
   [`pii_default_entities()`](https://marcusharrisphd.com/airgapllm/reference/pii_default_entities.md),
   [`hipaa_restricted_zip3()`](https://marcusharrisphd.com/airgapllm/reference/hipaa_restricted_zip3.md),
   [`pii_config()`](https://marcusharrisphd.com/airgapllm/reference/pii_config.md),
   [`pii_detect()`](https://marcusharrisphd.com/airgapllm/reference/pii_detect.md),
   [`pii_redact()`](https://marcusharrisphd.com/airgapllm/reference/pii_redact.md),
+  [`pii_redaction_diff()`](https://marcusharrisphd.com/airgapllm/reference/pii_redaction_diff.md),
   [`pii_privacy_report()`](https://marcusharrisphd.com/airgapllm/reference/pii_privacy_report.md),
   [`pii_audit_dataframe()`](https://marcusharrisphd.com/airgapllm/reference/pii_audit_dataframe.md),
   [`pii_vault_key()`](https://marcusharrisphd.com/airgapllm/reference/pii_vault_key.md),
@@ -37,11 +38,13 @@ FERPA protocols.
   [`pii_vault_load()`](https://marcusharrisphd.com/airgapllm/reference/pii_vault_load.md),
   [`pii_vault_rotate_key()`](https://marcusharrisphd.com/airgapllm/reference/pii_vault_rotate_key.md),
   [`assess_reidentification_risk()`](https://marcusharrisphd.com/airgapllm/reference/assess_reidentification_risk.md),
+  [`apply_k_anonymity()`](https://marcusharrisphd.com/airgapllm/reference/apply_k_anonymity.md),
   and
-  [`apply_k_anonymity()`](https://marcusharrisphd.com/airgapllm/reference/apply_k_anonymity.md).
+  [`assess_t_closeness()`](https://marcusharrisphd.com/airgapllm/reference/assess_t_closeness.md).
 
-- Resumable Schema-Enforced & Consensus Batch Extractor:
+- Corpus Ingestion, Resumable Extraction & Consensus:
 
+  [`read_local_corpus()`](https://marcusharrisphd.com/airgapllm/reference/read_local_corpus.md),
   [`chunk_clinical_texts()`](https://marcusharrisphd.com/airgapllm/reference/chunk_clinical_texts.md),
   [`schema_field()`](https://marcusharrisphd.com/airgapllm/reference/schema_field.md),
   [`extraction_schema()`](https://marcusharrisphd.com/airgapllm/reference/extraction_schema.md),
@@ -58,14 +61,17 @@ FERPA protocols.
   and
   [`extraction_manifest()`](https://marcusharrisphd.com/airgapllm/reference/extraction_accessors.md).
 
-- Immutable Audit Trail & IRB Protocol Generator:
+- Immutable Audit Trail, Reports & Interactive Studio:
 
   [`audit_log_append()`](https://marcusharrisphd.com/airgapllm/reference/audit_log_append.md),
   [`audit_log_read()`](https://marcusharrisphd.com/airgapllm/reference/audit_log_read.md),
   [`audit_log_verify()`](https://marcusharrisphd.com/airgapllm/reference/audit_log_verify.md),
   [`generate_irb_narrative()`](https://marcusharrisphd.com/airgapllm/reference/generate_irb_narrative.md),
+  [`export_irb_compliance_packet()`](https://marcusharrisphd.com/airgapllm/reference/export_irb_compliance_packet.md),
+  [`render_privacy_report_html()`](https://marcusharrisphd.com/airgapllm/reference/render_privacy_report_html.md),
+  [`airgapllm_app()`](https://marcusharrisphd.com/airgapllm/reference/airgapllm_app.md),
   and
-  [`export_irb_compliance_packet()`](https://marcusharrisphd.com/airgapllm/reference/export_irb_compliance_packet.md).
+  [`run_airgapllm_app()`](https://marcusharrisphd.com/airgapllm/reference/run_airgapllm_app.md).
 
 ## See also
 

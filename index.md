@@ -42,17 +42,19 @@ zero external API leakage.
       right-size workstation and HPC GPUs, auto-tune
       quantization/batch/context settings, and benchmark throughput,
       p50/p95 latency, retry rates, and projected corpus ETA.
-2.  **Pre-Inference Privacy, PII & k-Anonymity Risk Engine**
+2.  **Pre-Inference Privacy, PII & Privacy Triad Risk Engine**
     - [`pii_config()`](https://marcusharrisphd.com/airgapllm/reference/pii_config.md),
       [`pii_detect()`](https://marcusharrisphd.com/airgapllm/reference/pii_detect.md),
       [`pii_redact()`](https://marcusharrisphd.com/airgapllm/reference/pii_redact.md),
+      [`pii_redaction_diff()`](https://marcusharrisphd.com/airgapllm/reference/pii_redaction_diff.md),
       [`pii_privacy_report()`](https://marcusharrisphd.com/airgapllm/reference/pii_privacy_report.md),
       and
       [`pii_audit_dataframe()`](https://marcusharrisphd.com/airgapllm/reference/pii_audit_dataframe.md)
-      deterministically scan and scrub emails, SSNs, US/international
-      phone numbers, dates/DOBs, MRNs/student IDs, IPv4/IPv6 addresses,
-      street addresses, **HIPAA Safe Harbor ages \> 89 and US ZIP codes
-      / 17 restricted 3-digit prefixes**
+      deterministically scan, highlight (with strict HTML escaping), and
+      scrub emails, SSNs, US/international phone numbers, dates/DOBs,
+      MRNs/student IDs, IPv4/IPv6 addresses, street addresses, **HIPAA
+      Safe Harbor ages \> 89 and US ZIP codes / 17 restricted 3-digit
+      prefixes**
       ([`hipaa_restricted_zip3()`](https://marcusharrisphd.com/airgapllm/reference/hipaa_restricted_zip3.md)),
       titled/role-cued/unlabeled person names (with Unicode homoglyph &
       zero-width obfuscator normalization and O(M log M + N) ReDoS-safe
@@ -71,14 +73,20 @@ zero external API leakage.
       with per-save random salts, fresh IVs, AAD binding, constant-time
       MAC verification, and atomic key rotation) local vault with
       owner-only (`0600`) permissions.
-    - [`assess_reidentification_risk()`](https://marcusharrisphd.com/airgapllm/reference/assess_reidentification_risk.md)
+    - [`assess_reidentification_risk()`](https://marcusharrisphd.com/airgapllm/reference/assess_reidentification_risk.md),
+      [`apply_k_anonymity()`](https://marcusharrisphd.com/airgapllm/reference/apply_k_anonymity.md),
       and
-      [`apply_k_anonymity()`](https://marcusharrisphd.com/airgapllm/reference/apply_k_anonymity.md)
-      audit quasi-identifiers for $`k`$-anonymity, prosecutor/journalist
-      re-identification risk, and $`l`$-diversity, enforcing safe row
-      suppression or progressive rare-class masking prior to table
-      export.
-3.  **Resumable Schema-Enforced & Multi-Pass Consensus Batch Extractor**
+      [`assess_t_closeness()`](https://marcusharrisphd.com/airgapllm/reference/assess_t_closeness.md)
+      audit quasi-identifiers for the full privacy triad
+      ($`k`$-anonymity, $`l`$-diversity, and exact Earth Mover’s
+      Distance $`t`$-closeness), enforcing safe row suppression or
+      progressive rare-class masking prior to table export.
+3.  **Hardened Corpus Ingestion, Resumable Schema-Enforced & Consensus
+    Batch Extraction**
+    - [`read_local_corpus()`](https://marcusharrisphd.com/airgapllm/reference/read_local_corpus.md)
+      safely ingests local `.txt`, `.csv`, `.tsv`, and `.jsonl` files or
+      folders with symlink-escape rejection, file-size caps, UTF-8
+      normalization, and SHA-256 source fingerprints.
     - [`chunk_clinical_texts()`](https://marcusharrisphd.com/airgapllm/reference/chunk_clinical_texts.md)
       splits long therapy transcripts and interviews into deterministic
       paragraph- or sentence-aligned overlapping chunks preserving
@@ -115,7 +123,8 @@ zero external API leakage.
       `noproxy = "*"`), and
       [`runtime_mock()`](https://marcusharrisphd.com/airgapllm/reference/runtime_mock.md)
       (deterministic offline runtime for testing and dry-runs).
-4.  **Immutable IRB/HIPAA Audit Trail & Compliance Packets**
+4.  **Immutable IRB/HIPAA Audit Trail, Offline HTML Reports &
+    Interactive Studio**
     - [`audit_log_append()`](https://marcusharrisphd.com/airgapllm/reference/audit_log_append.md),
       [`audit_log_read()`](https://marcusharrisphd.com/airgapllm/reference/audit_log_read.md),
       and
@@ -124,13 +133,20 @@ zero external API leakage.
       (`GENESIS -> entry_1 -> entry_2 -> ...`) enforcing strict schema
       allowlists and active PII rejection (`airgap_audit_privacy_error`)
       so raw participant text never enters compliance logs.
-    - [`generate_irb_narrative()`](https://marcusharrisphd.com/airgapllm/reference/generate_irb_narrative.md)
-      renders ready-to-paste Markdown or Quarto IRB/HIPAA/FERPA Methods
-      and Data-Security protocol boilerplate directly from verified runs
-      and audit logs.
-    - [`export_irb_compliance_packet()`](https://marcusharrisphd.com/airgapllm/reference/export_irb_compliance_packet.md)
-      assembles a self-contained, SHA-256-sealed, zero-PII IRB/HIPAA
-      audit directory ready for protocol submission.
+    - [`generate_irb_narrative()`](https://marcusharrisphd.com/airgapllm/reference/generate_irb_narrative.md),
+      [`export_irb_compliance_packet()`](https://marcusharrisphd.com/airgapllm/reference/export_irb_compliance_packet.md),
+      and
+      [`render_privacy_report_html()`](https://marcusharrisphd.com/airgapllm/reference/render_privacy_report_html.md)
+      generate ready-to-paste Markdown/Quarto IRB Methods boilerplate,
+      SHA-256-sealed compliance directories, and self-contained zero-CDN
+      HTML privacy reports.
+    - [`airgapllm_app()`](https://marcusharrisphd.com/airgapllm/reference/airgapllm_app.md)
+      and
+      [`run_airgapllm_app()`](https://marcusharrisphd.com/airgapllm/reference/run_airgapllm_app.md)
+      launch an optional interactive `bslib`/`shiny` Air-Gap Privacy &
+      IRB Studio with Light/Dark mode across live PII redaction diffs,
+      privacy triad auditing, GPU VRAM/container building, and
+      audit/report export.
 
 ## Installation
 

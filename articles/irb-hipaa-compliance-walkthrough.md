@@ -164,8 +164,8 @@ pse <- pii_pseudonymize(
 )
 pse$vault
 #> <airgap_pii_vault> (sensitive mappings hidden)
-#>   Vault ID:        vault_20261218T163703Z_c9c386ce
-#>   Key fingerprint: b422b1e215bc18fa
+#>   Vault ID:        vault_20261223T030447Z_7a6c67c1
+#>   Key fingerprint: 5ea6841cd9744f8c
 #>   Stored tokens:   12
 #>   By entity type:  age_over_89=2, date=2, email=1, mrn_id=1, person_name=2, phone=1, ssn=1, street_address=1, zip_code=1
 
@@ -174,13 +174,13 @@ key_wave2 <- pii_vault_key()
 rot <- pii_vault_rotate_key(vault_path, old_key = key_wave1, new_key = key_wave2)
 rot[c("vault_id", "old_key_fingerprint", "new_key_fingerprint", "n_tokens")]
 #> $vault_id
-#> [1] "vault_20261218T163703Z_c9c386ce"
+#> [1] "vault_20261223T030447Z_7a6c67c1"
 #> 
 #> $old_key_fingerprint
-#> [1] "b422b1e215bc18fa"
+#> [1] "5ea6841cd9744f8c"
 #> 
 #> $new_key_fingerprint
-#> [1] "9f6041641fc5b596"
+#> [1] "746a54f4f61455aa"
 #> 
 #> $n_tokens
 #> [1] 12
@@ -253,7 +253,7 @@ extracted[, c("note_id", "sentiment", "severity", "crisis_flag", ".status", ".at
 audit_log_verify(audit_path)
 #> <airgap_audit_verification> [VALID]
 #>   Entries verified: 1
-#>   Chain head hash:  sha256:836c10de10abd4657121d399f9a4fbec8eced92ea3d81f1d0d26daba7e7d63d1
+#>   Chain head hash:  sha256:92edd16facb6d55dbb63332d775199cc4488496ea938d395a8be9b5da44632db
 ```
 
 ## Step 5: Export a Self-Contained, SHA-256-Sealed IRB Compliance Packet
@@ -281,19 +281,19 @@ pkt <- export_irb_compliance_packet(
 
 pkt
 #> <airgap_compliance_packet> [AUDIT: VERIFIED]
-#>   Directory:     /tmp/RtmpjTcs6K/airgap_irb_walkthrough_1dcd3ce4b372/irb_submission_packet
+#>   Directory:     /tmp/RtmpH4N0pb/airgap_irb_walkthrough_207b8686a23/irb_submission_packet
 #>   Artifacts:     7 file(s) + packet_manifest.json
-#>   Audit head:    sha256:836c10de10abd4657121d399f9a4fbec8eced92ea3d81f1d0d26daba7e7d63d1
-#>   Packet digest: sha256:187d1b2d7e476e5e43042db618d18b8d4033aaa11b259bf77da8333ad80481f5
+#>   Audit head:    sha256:92edd16facb6d55dbb63332d775199cc4488496ea938d395a8be9b5da44632db
+#>   Packet digest: sha256:0afd647985b71fffb50e54c5a9f904d5eee1989af9bd8953884088a29a2cb55d
 pkt$files
 #> # A tibble: 7 × 3
 #>   file                       size_bytes sha256                                  
 #>   <chr>                           <dbl> <chr>                                   
-#> 1 audit_log.jsonl                  1517 sha256:c64122b11d7cca0bc3f0c313a8e930c5…
-#> 2 container_apptainer.def          1040 sha256:14ccd8d399a7fb33b1999f5f5fba1878…
-#> 3 container_docker_run.sh           637 sha256:fd9834de6054977e6724383d0426147e…
-#> 4 docker-compose.yml                945 sha256:be0efcaa74406a2d25b3895b9d2e9f0e…
-#> 5 irb_protocol_narrative.md        5121 sha256:f20bd7566340e42cfb6235d193ac2e04…
-#> 6 irb_protocol_narrative.qmd       5268 sha256:90f662dd7d0b368b1531906cf5844c4d…
-#> 7 preflight_attestation.json       2327 sha256:3a3e5984eab7c77e9848eff443b01449…
+#> 1 audit_log.jsonl                  1517 sha256:10721083839b0fca6deb3b084c4a7085…
+#> 2 container_apptainer.def          1040 sha256:8c03136b9fecf23a50f5fbc5ded21591…
+#> 3 container_docker_run.sh           637 sha256:a6fdd1a16fca1d75c91a48d3255e44eb…
+#> 4 docker-compose.yml                945 sha256:b6ca599bd25513c220d038814b6dc6cb…
+#> 5 irb_protocol_narrative.md        5121 sha256:871f928802c203b9df5b3b6ab7a9382d…
+#> 6 irb_protocol_narrative.qmd       5268 sha256:f4e480203bfea925cc186e652f2b5441…
+#> 7 preflight_attestation.json       2327 sha256:954626ed2afa6e91e10a9cb663a0b6de…
 ```

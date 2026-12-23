@@ -61,10 +61,10 @@ extraction_throughput(res)
 #> [1] 0
 #> 
 #> $elapsed_sec
-#> [1] 0
+#> [1] 0.001
 #> 
 #> $rows_per_sec
-#> [1] 1e+06
+#> [1] 1000
 #> 
 extraction_privacy_report(res)
 #> <airgap_privacy_report> (aggregate counts only; zero raw PII)
@@ -75,9 +75,9 @@ extraction_privacy_report(res)
 #>     - person_name: 1 (1 docs, 100%)
 extraction_preflight(res)
 #> <airgap_preflight> [PASS]
-#>   Checked at:   2026-12-18T16:36:51Z
+#>   Checked at:   2026-12-23T03:04:31Z
 #>   Endpoint:     offline_mock
-#>   Record hash:  sha256:14e695d8c50f6c2711d3dda74c10f1b85c4e221d7ce6d9b94bc197ee1d7ab8aa
+#>   Record hash:  sha256:86ea9030c12dcf6901ef0525790744667da2b0d9097ee2def3f07bc306bc76ec
 #>   [PASS] endpoint_loopback_only: Built-in offline mock runtime.
 #>   [PASS] model_digest_pinned: Model digest pinned in configuration (sha256:0000000000000000000000000000000000000000000000000000000000000000); pass `model_path` to verify file bytes.
 #>   [PASS] env_proxy_isolation: No outbound proxy environment variables detected.

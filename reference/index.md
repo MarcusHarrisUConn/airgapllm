@@ -43,11 +43,12 @@ and benchmark runtime throughput.
   : Benchmark Throughput, Latency Quantiles, and Retry Rate on a Local
   Runtime
 
-## Pre-Inference Privacy, PII & k-Anonymity Risk Engine
+## Pre-Inference Privacy, PII & Privacy Triad Risk Engine
 
 Deterministic pure-R PII detection, HIPAA Safe Harbor rules (ages \> 89
-& restricted ZIP3), zero-PII pre-run audits, and quasi-identifier
-k-anonymity / l-diversity export controls.
+& restricted ZIP3), XSS-safe span diffs, zero-PII pre-run audits, and
+quasi-identifier k-anonymity / l-diversity / t-closeness export
+controls.
 
 - [`pii_default_entities()`](https://marcusharrisphd.com/airgapllm/reference/pii_default_entities.md)
   : Default Built-In PII Entity Types
@@ -60,6 +61,9 @@ k-anonymity / l-diversity export controls.
   : Detect PII Entities in Character Text
 - [`pii_redact()`](https://marcusharrisphd.com/airgapllm/reference/pii_redact.md)
   : Redact Detected PII Entities from Text
+- [`pii_redaction_diff()`](https://marcusharrisphd.com/airgapllm/reference/pii_redaction_diff.md)
+  : Build Visual Span-Level PII Redaction Diff with HTML-Escaped
+  Highlights
 - [`pii_privacy_report()`](https://marcusharrisphd.com/airgapllm/reference/pii_privacy_report.md)
   : Generate a Pre-Run Privacy Coverage Report Without Leaking Raw PII
 - [`pii_audit_dataframe()`](https://marcusharrisphd.com/airgapllm/reference/pii_audit_dataframe.md)
@@ -69,6 +73,9 @@ k-anonymity / l-diversity export controls.
   l-Diversity)
 - [`apply_k_anonymity()`](https://marcusharrisphd.com/airgapllm/reference/apply_k_anonymity.md)
   : Enforce k-Anonymity (and Optional l-Diversity) on a Research Table
+- [`assess_t_closeness()`](https://marcusharrisphd.com/airgapllm/reference/assess_t_closeness.md)
+  : Assess t-Closeness Distributional Privacy Risk (Earth Mover's
+  Distance)
 
 ## Keyed Pseudonymization & Encrypted Vaults
 
@@ -88,11 +95,15 @@ AES-256-CBC Encrypt-then-MAC vaults and atomic key rotation.
 - [`pii_vault_rotate_key()`](https://marcusharrisphd.com/airgapllm/reference/pii_vault_rotate_key.md)
   : Atomically Rotate the Master Encryption Key of a PII Vault
 
-## Resumable Schema-Enforced & Consensus Batch Extraction
+## Corpus Ingestion, Resumable Extraction & Consensus
 
-Long-transcript chunking, strict typed schemas, automated structured
-repair retries, atomic JSONL crash-resumable batch extraction, and
-multi-pass self-consistency consensus coding.
+Hardened local corpus ingestion, long-transcript chunking, strict typed
+schemas, automated structured repair retries, atomic JSONL
+crash-resumable batch extraction, and multi-pass self-consistency
+consensus coding.
+
+- [`read_local_corpus()`](https://marcusharrisphd.com/airgapllm/reference/read_local_corpus.md)
+  : Safely Ingest a Local Clinical or Research Text Corpus
 
 - [`chunk_clinical_texts()`](https://marcusharrisphd.com/airgapllm/reference/chunk_clinical_texts.md)
   : Deterministic Overlapping Chunker for Long Clinical Transcripts
@@ -154,10 +165,11 @@ deterministic offline mock runtime.
 - [`runtime_mock()`](https://marcusharrisphd.com/airgapllm/reference/runtime_mock.md)
   : Configure a Deterministic Offline Mock Runtime
 
-## Immutable Audit Trail & IRB Compliance Documentation
+## Immutable Audit Trail, HTML Reports & Interactive Studio
 
 Tamper-evident SHA-256 hash-chained JSONL logs, IRB/HIPAA/FERPA
-narrative generation, and sealed compliance packets.
+narrative generation, sealed compliance packets, standalone offline HTML
+privacy reports, and the interactive Shiny Privacy & IRB Studio.
 
 - [`audit_log_append()`](https://marcusharrisphd.com/airgapllm/reference/audit_log_append.md)
   : Append a Tamper-Evident Entry to an Immutable JSONL Audit Log
@@ -172,6 +184,13 @@ narrative generation, and sealed compliance packets.
 - [`export_irb_compliance_packet()`](https://marcusharrisphd.com/airgapllm/reference/export_irb_compliance_packet.md)
   : Export a Self-Contained, Strictly PII-Free IRB / HIPAA Compliance
   Packet
+- [`render_privacy_report_html()`](https://marcusharrisphd.com/airgapllm/reference/render_privacy_report_html.md)
+  : Render a Self-Contained Zero-CDN HTML Privacy & Compliance Audit
+  Report
+- [`airgapllm_app()`](https://marcusharrisphd.com/airgapllm/reference/airgapllm_app.md)
+  : Build the Interactive Air-Gap Privacy & IRB Studio Shiny Application
+- [`run_airgapllm_app()`](https://marcusharrisphd.com/airgapllm/reference/run_airgapllm_app.md)
+  : Launch the Interactive Air-Gap Privacy & IRB Studio
 
 ## Datasets & Package Overview
 

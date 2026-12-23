@@ -9,7 +9,7 @@ with a companion summary tibble."><meta property="og:image" content="https://mar
 
     <a class="navbar-brand me-2" href="../index.html">airgapllm</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -77,19 +77,19 @@ with a companion summary <code>tibble</code>.</p>
 <span class="r-in"><span><span class="va">pf</span> <span class="op">&lt;-</span> <span class="fu"><a href="preflight_isolation_check.html">preflight_isolation_check</a></span><span class="op">(</span>endpoint <span class="op">=</span> <span class="st">"http://127.0.0.1:11434"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="audit_log_append.html">audit_log_append</a></span><span class="op">(</span><span class="va">tmp_log</span>, <span class="va">pf</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;airgap_audit_entry&gt; #1 [preflight_check]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Run ID:       preflight_20261218T163649Z_56ba6159</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Timestamp:    2026-12-18T16:36:49Z</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Run ID:       preflight_20261223T030429Z_4e827b2a</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Timestamp:    2026-12-23T03:04:29Z</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Isolation:    PASS</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   PII policy:   NA</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Prev hash:    GENESIS</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Entry hash:   sha256:c55ad36fa32908816b0043c7876c6aa1c575a02f46830c28056250803f483d37</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Entry hash:   sha256:b89b0b69b3d1a2be43530fc082821d3896da3ab613170a48e4b030bc0d132b45</span>
 <span class="r-in"><span><span class="fu">audit_log_read</span><span class="op">(</span><span class="va">tmp_log</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;airgap_audit_log&gt; (1 entries)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Path: /tmp/Rtmpkfz7HL/file198573de4d7e.jsonl</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Path: /tmp/RtmprqB9B1/file1be866a12d41.jsonl</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 8</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     seq timestamp       event_type run_id model_name isolation_status pii_policy</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>     1 2026-12-18T16:… preflight… prefl… <span style="color: #BB0000;">NA</span>         PASS             <span style="color: #BB0000;">NA</span>        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>     1 2026-12-23T03:… preflight… prefl… <span style="color: #BB0000;">NA</span>         PASS             <span style="color: #BB0000;">NA</span>        </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 1 more variable: entry_hash &lt;chr&gt;</span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unlink.html" class="external-link">unlink</a></span><span class="op">(</span><span class="va">tmp_log</span><span class="op">)</span></span></span>
 </code></pre></div>

@@ -107,9 +107,9 @@ pkt <- export_irb_compliance_packet(
 )
 pkt
 #> <airgap_compliance_packet> [AUDIT: VERIFIED]
-#>   Directory:     /tmp/Rtmpkfz7HL/demo_irb_packet_1985102f0d35
+#>   Directory:     /tmp/RtmprqB9B1/demo_irb_packet_1be82cafead3
 #>   Artifacts:     4 file(s) + packet_manifest.json
-#>   Audit head:    sha256:00b7a3a5dab4ce05fd8f9ec55407f7978ef20a958f5b6e3f89acb20118923b19
-#>   Packet digest: sha256:efe745645a8d61f1313f243080ea81acfc08e1d731416d0474d804df1194d52e
+#>   Audit head:    sha256:a21b37c70768fb183ef18b065e13b194a8206b73e01f030e1d7e8df71ec578a7
+#>   Packet digest: sha256:29988515d20da19714a5cab2ff5f86f427428f719f45d156412d4d2f1f19ad91
 unlink(pkt_dir, recursive = TRUE)
 ```

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">airgapllm</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,6 +44,27 @@
       <small>Source: <a href="https://github.com/MarcusHarrisUConn/airgapllm/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.7.0" id="airgapllm-070">airgapllm 0.7.0<a class="anchor" aria-label="anchor" href="#airgapllm-070"></a></h2>
+<div class="section level3">
+<h3 id="feature-complete-release-t-closeness-triad-visual-diffs-offline-html-reports-local-corpus-ingestion--interactive-privacy-studio-0-7-0">Feature-Complete Release: t-Closeness Triad, Visual Diffs, Offline HTML Reports, Local Corpus Ingestion &amp; Interactive Privacy Studio<a class="anchor" aria-label="anchor" href="#feature-complete-release-t-closeness-triad-visual-diffs-offline-html-reports-local-corpus-ingestion--interactive-privacy-studio-0-7-0"></a></h3>
+<ul><li>
+<strong>t-Closeness Privacy Triad Completion (<code>R/anonymity.R</code>)</strong>:
+<ul><li>Added <code><a href="../reference/assess_t_closeness.html">assess_t_closeness()</a></code> computing exact Earth Mover’s Distance (range-normalized 1-Wasserstein distance for numeric/integer sensitive attributes and Total Variation Distance <code>0.5 * sum(|P - Q|)</code> for categorical sensitive attributes) between every quasi-identifier equivalence class and the global cohort distribution, returning opaque class-level distances, <code>max_distance</code>, <code>violating_classes</code>, <code>passed</code> status, and a zero-raw-PHI <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> method.</li>
+</ul></li>
+<li>
+<strong>Visual Redaction Diffs, Zero-CDN HTML Privacy Reports &amp; Hardened Local Corpus Ingestion (<code>R/privacy_html.R</code>, <code>R/corpus.R</code>)</strong>:
+<ul><li>Added <code><a href="../reference/pii_redaction_diff.html">pii_redaction_diff()</a></code> producing structured span-level original-vs-redacted diffs with strictly HTML-escaped highlighted markup (immune to XSS payloads such as <code>&lt;script&gt;</code> tags) under both <code>"redact"</code> and <code>"pseudonymize"</code> policies.</li>
+<li>Added <code><a href="../reference/render_privacy_report_html.html">render_privacy_report_html()</a></code> generating self-contained, zero-external-CDN HTML5 privacy and compliance reports summarizing entity counts, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-anonymity / <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math>-diversity / <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>-closeness gates, SHA-256 hash-chain audit verification status, and strictly redacted previews with zero raw PHI.</li>
+<li>Added <code><a href="../reference/read_local_corpus.html">read_local_corpus()</a></code> safely ingesting local <code>.txt</code>, <code>.csv</code>, <code>.tsv</code>, and <code>.jsonl</code> files or directories into UTF-8-normalized tibbles with symlink-escape rejection, per-file size caps (<code>max_file_mb</code>), NUL-byte rejection, and SHA-256 source file provenance metadata.</li>
+</ul></li>
+<li>
+<strong>Interactive <code>bslib</code> / <code>shiny</code> Air-Gap Privacy &amp; IRB Studio (<code>R/shiny_app.R</code>, <code>inst/shiny/app/app.R</code>)</strong>:
+<ul><li>Added <code><a href="../reference/airgapllm_app.html">airgapllm_app()</a></code> and non-blocking <code>run_airgapllm_app(launch = FALSE)</code> guarded by optional <code>Suggests:</code> packages (<code>shiny</code>, <code>bslib</code>).</li>
+<li>Features a Mint / Emerald / Deep-Cyan <code>zephyr</code> theme with Light/Dark mode toggle across 4 interactive tabs: Live PII Scanner &amp; Redactor (pre-loaded with <code>synthetic_notes</code>), k-Anonymity / l-Diversity / t-Closeness Cohort Auditor, Local GPU VRAM &amp; Container Builder, and Offline Extraction / Hash-Chain Audit / Report Export.</li>
+</ul></li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.6.0" id="airgapllm-060">airgapllm 0.6.0<a class="anchor" aria-label="anchor" href="#airgapllm-060"></a></h2>
 <div class="section level3">

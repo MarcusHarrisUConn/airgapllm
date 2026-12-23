@@ -109,7 +109,7 @@ bm
 #> <airgap_benchmark> [mock | mock-llama-3.1-8b-instruct-q4]
 #>   Sample rows:     6 (succeeded=6 [100%], failed=0)
 #>   Repair retries:  0 total (0% of rows retried)
-#>   Throughput:      428.57 rows/sec (elapsed=0.014s)
-#>   Latency (ms):    p50=1 | p95=1 | mean=0.67 (range 0-1)
-#>   Projected ETA:   11.7 sec for 5000 rows
+#>   Throughput:      315.79 rows/sec (elapsed=0.019s)
+#>   Latency (ms):    p50=1 | p95=1 | mean=1 (range 1-1)
+#>   Projected ETA:   15.8 sec for 5000 rows
 ```
